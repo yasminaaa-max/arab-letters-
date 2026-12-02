@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Teacher Yasmina's Arabic Classroom</title>
+<meta name="description" content="Learn to read Arabic step by step: the 28 letters, short vowels, sukoon, tanween, madd and shadda, with Teacher Yasmina.">
+<meta property="og:title" content="Teacher Yasmina's Arabic Classroom">
+<meta property="og:description" content="Learn to read Arabic step by step with Teacher Yasmina.">
+<meta property="og:image" content="img/y-welcome-hearts.webp">
+<link rel="icon" href="img/logo.png">
+<style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}img{max-width:100%}.credit{text-align:center;color:var(--muted);font-size:.85rem;margin:40px 0 0}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400;500;600;800&family=Playpen+Sans+Arabic:wght@400;700;800&family=Scheherazade+New:wght@400;700&display=swap">
+<style>
+/* Layout: sticky header with logo + lesson chips, a teacher column beside a speech bubble and a stage, sticky bottom step bar. Sage green, paper-soft. */
+:root{
+  --bg:#F2F6EA; --card:#FBFCF6; --ink:#2E3D2A; --muted:#5E7157; --sage:#607D51; --sage-2:#849C7D; --line:#CBD8C0; --soft:#E3ECD8; --hi:#FFF6D8; --hi-ink:#6B5516; --ok:#3F7A3A; --bad:#A4493E;
+  --ui:'Playpen Sans','Trebuchet MS',system-ui,sans-serif;
+  --ar:'Playpen Sans Arabic','Scheherazade New','Noto Naskh Arabic',serif;
+  --arh:'Scheherazade New','Noto Naskh Arabic','Playpen Sans Arabic',serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#182016;--card:#222C1F;--ink:#E7EFDF;--muted:#A5B79B;--sage:#9DBF8B;--sage-2:#7E9A73;--line:#3A4A35;--soft:#2C3A28;--hi:#4A4020;--hi-ink:#F2DE97;--ok:#8FD085;--bad:#E69A8F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#182016;--card:#222C1F;--ink:#E7EFDF;--muted:#A5B79B;--sage:#9DBF8B;--sage-2:#7E9A73;--line:#3A4A35;--soft:#2C3A28;--hi:#4A4020;--hi-ink:#F2DE97;--ok:#8FD085;--bad:#E69A8F;color-scheme:dark}
+:root[data-ar="cute"]{--arh:'Playpen Sans Arabic','Scheherazade New','Noto Naskh Arabic',serif}
+*{box-sizing:border-box}
+html,body{height:auto}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:30}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px;border-radius:10px}
+.ar,.arh{direction:rtl;unicode-bidi:isolate;line-height:1.9}
+.ar{font-family:var(--ar)} .arh{font-family:var(--arh)}
+.rom{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1080px;margin:0 auto}
+
+/* header */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));background:var(--card);border-bottom:2px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;max-width:1080px;margin:0 auto}
+.logo{height:42px;width:auto;display:block}
+.logo-dark{filter:none}
+:root[data-theme="dark"] .logo{filter:brightness(1.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{filter:brightness(1.6)}}
+.spacer{flex:1}
+.tool{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.tool:hover{border-color:var(--sage-2)}
+details.set{position:relative}
+details.set summary{list-style:none}
+details.set summary::-webkit-details-marker{display:none}
+.panel{position:absolute;right:0;top:44px;width:min(320px,calc(100vw - 32px));background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px;box-shadow:0 10px 30px rgba(40,60,30,.18);z-index:40}
+.panel label{font-size:.85rem;font-weight:600;color:var(--muted);display:grid;gap:4px}
+.panel select{font:inherit;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.vnote{font-size:.8rem;color:var(--muted);margin:0}
+nav.chips{display:flex;gap:8px;overflow-x:auto;max-width:1080px;margin:8px auto 0;padding-bottom:4px;scrollbar-width:thin;scroll-snap-type:x proximity}
+nav.chips a{flex:0 0 auto;scroll-snap-align:center;text-decoration:none;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:5px 14px;font-weight:600;font-size:.9rem;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+nav.chips a .a{font-family:var(--arh);font-size:1.15rem;color:var(--sage);line-height:1}
+nav.chips a[aria-current="page"]{background:var(--sage);border-color:var(--sage);color:#fff}
+nav.chips a[aria-current="page"] .a{color:#fff}
+nav.chips a.done::after{content:"✓";color:var(--ok);font-weight:800}
+nav.chips a[aria-current="page"].done::after{color:#fff}
+
+/* lesson */
+main{padding-top:20px}
+.lesson{display:grid;grid-template-columns:minmax(150px,270px) 1fr;gap:12px 28px;align-items:start;animation:enter .35s ease both}
+@keyframes enter{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.teacher{position:sticky;top:130px;display:grid;justify-items:center;gap:6px}
+.teacher img{height:min(52vh,430px);width:auto;max-width:100%;object-fit:contain;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;filter:drop-shadow(0 8px 10px rgba(40,60,30,.22))}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+.tag{font-weight:800;color:var(--sage);font-size:.9rem;background:var(--soft);padding:2px 14px;border-radius:999px}
+.talk{display:grid;gap:18px;min-width:0}
+.bubble{position:relative;background:var(--card);border:3px solid var(--sage-2);border-radius:28px;padding:18px 22px 20px}
+.bubble::before{content:"";position:absolute;left:-15px;top:46px;width:26px;height:26px;background:var(--card);border-left:3px solid var(--sage-2);border-bottom:3px solid var(--sage-2);transform:rotate(45deg);border-bottom-left-radius:6px}
+.bubble h1,.bubble h2{margin:0 0 6px;font-size:1.5rem;line-height:1.25;color:var(--sage);font-weight:800;text-wrap:balance}
+.bubble p{margin:0 0 8px;font-size:1.08rem;max-width:62ch}
+.bubble p:last-child{margin:0}
+.bubble b{color:var(--sage)}
+.say-ar{display:inline-flex;align-items:center;gap:8px}
+.stage{background:var(--card);border:2px dashed var(--line);border-radius:26px;padding:20px;min-width:0;animation:enter .35s .08s ease both}
+.btn{border:0;background:var(--sage);color:#fff;font-weight:700;padding:10px 20px;border-radius:999px;font-size:1rem;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.btn.ghost{background:var(--soft);color:var(--ink);box-shadow:none;border:2px solid var(--line)}
+.btn:active{transform:translateY(2px)}
+.btn[disabled]{opacity:.45;cursor:default}
+.spk{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid var(--sage-2);background:var(--soft);color:var(--sage);padding:0;flex:0 0 auto}
+.spk svg{width:20px;height:20px;fill:currentColor}
+.spk.on,.cell.on,.tile.on{background:var(--hi)!important;border-color:var(--hi-ink)!important}
+
+/* stage parts */
+.big{font-size:clamp(4rem,14vw,7.5rem);line-height:1.5;margin:0;text-align:center}
+.center{display:grid;justify-items:center;gap:8px;text-align:center}
+.rom-big{font-size:1.6rem;font-weight:800;color:var(--sage);margin:0}
+.sub{color:var(--muted);margin:0;font-size:.95rem}
+.eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.tile{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:8px 18px;display:grid;justify-items:center;min-width:96px;font-family:var(--ui)}
+.tile .g{font-size:3.6rem;line-height:1.7}
+.tile .l{font-size:.85rem;font-weight:600;color:var(--muted);margin-top:-6px;padding-bottom:4px}
+button.tile{cursor:pointer}
+.op{font-size:2rem;font-weight:800;color:var(--sage)}
+.res{display:none}
+.stage.shown .res{display:grid;animation:pop .45s cubic-bezier(.3,1.5,.5,1) both}
+.stage.shown .opres{display:inline}
+.opres{display:none}
+.stage.shown .hideafter{display:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+.hint{background:var(--soft);border-radius:16px;padding:10px 14px;font-size:.95rem;margin-top:14px}
+.readout{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:6px 20px;margin-bottom:14px;min-height:150px}
+.readout .g{font-size:5.2rem;line-height:1.5}
+.readout .t{display:grid;gap:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;direction:rtl}
+.cell{direction:ltr;display:grid;justify-items:center;align-content:center;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:0 4px 6px;min-height:92px;transition:transform .12s}
+.cell:hover{transform:translateY(-2px);border-color:var(--sage-2)}
+.cell .g{font-size:2.5rem;line-height:1.7;margin-bottom:-6px}
+.cell .r{font-size:.82rem;font-weight:700;color:var(--muted)}
+.cell.na{opacity:.4;cursor:default}
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.tabs button{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 16px;font-weight:700}
+.tabs button[aria-pressed="true"]{background:var(--sage);color:#fff;border-color:var(--sage)}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.word{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:8px 12px 14px;display:grid;justify-items:center;gap:0;text-align:center}
+.word .g{font-size:3.2rem;line-height:1.7}
+.word .m{font-weight:600;color:var(--muted);font-size:.9rem}
+.fam{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.famrow{display:flex;gap:6px;background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:4px 10px;direction:rtl}
+.famrow button{border:0;background:none;font-family:var(--ar);font-size:2.6rem;line-height:1.7;padding:0 6px;border-radius:12px;color:var(--ink)}
+.famrow button.on{background:var(--hi)}
+.dir{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;direction:ltr}
+.dir .arrow{font-size:1.1rem;font-weight:700;color:var(--sage)}
+.beats{display:flex;gap:6px;justify-content:center;margin-top:2px}
+.beats i{width:12px;height:12px;border-radius:50%;background:var(--sage-2);display:block}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.path a{text-decoration:none;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:10px 14px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:2px 12px}
+.path a:hover{border-color:var(--sage-2)}
+.path .a{font-family:var(--arh);font-size:2.2rem;color:var(--sage);grid-row:span 2;line-height:1.5;direction:rtl}
+.path b{font-size:1rem}
+.path small{color:var(--muted)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tip{background:var(--bg);border-radius:20px;border:2px solid var(--line);padding:14px;display:grid;gap:4px;justify-items:center;text-align:center}
+.tip b{color:var(--sage)}
+.quiz-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:480px;margin:10px auto 0}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:18px;padding:12px 6px;font-weight:800;font-size:1.25rem}
+.opt.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.meter{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.meter i{display:block;height:100%;background:var(--sage);border-radius:99px;transition:width .3s}
+
+.stage{position:relative}
+.deco{position:absolute;width:76px;height:auto;pointer-events:none;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(40,60,30,.22));z-index:2}
+.deco.tr{top:-30px;right:-10px;rotate:10deg}
+.deco.bl{bottom:-26px;left:-12px;rotate:-12deg;animation-delay:-2s}
+@keyframes bob{50%{translate:0 -9px}}
+.burst{position:fixed;width:34px;height:auto;pointer-events:none;z-index:60;animation:floatup .95s ease-out forwards}
+@keyframes floatup{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),-100px) scale(1.2) rotate(var(--r))}}
+.reward{position:fixed;inset:0;display:grid;place-items:center;background:rgba(30,45,25,.5);z-index:60;padding:16px}
+.reward .card{background:var(--card);border:3px solid var(--sage-2);border-radius:30px;padding:22px 30px;text-align:center;display:grid;gap:4px;justify-items:center;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;max-width:320px}
+.reward img{width:130px;animation:bob 2.4s ease-in-out infinite}
+.reward b{color:var(--sage);font-size:1.3rem}
+.shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.slot{border:2px dashed var(--line);border-radius:14px;display:grid;justify-items:center;align-content:center;padding:4px;font-size:.62rem;color:var(--muted);text-align:center;line-height:1.2;min-height:64px}
+.slot img{width:100%;max-width:46px}
+.slot.lock img{filter:grayscale(1) opacity(.22)}
+.slot:not(.lock){border-style:solid;background:var(--soft)}
+#book .panel{width:min(340px,calc(100vw - 32px))}
+@media (max-width:760px){.deco{width:54px}.deco.tr{top:-22px}.deco.bl{bottom:-20px}}
+/* bottom bar */
+footer.steps{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.fbar{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line);display:block}
+.dots i.on{background:var(--sage);width:28px;border-radius:99px}
+.dots i.seen{background:var(--sage-2)}
+.dots button{padding:6px;border:0;background:none;display:grid}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-size:.9rem;z-index:50;max-width:min(92vw,420px);text-align:center}
+
+@media (max-width:760px){
+  .lesson{grid-template-columns:96px 1fr;gap:10px 12px}
+  .teacher{position:static;align-self:start}
+  .teacher img{height:150px}
+  .tag{font-size:.75rem;padding:0 8px}
+  .stage{grid-column:1/-1;padding:14px}
+  .talk{display:contents}
+  .bubble{grid-column:2;grid-row:1;padding:12px 14px;border-radius:22px}
+  .bubble::before{left:-13px;top:30px;width:20px;height:20px}
+  .bubble h1,.bubble h2{font-size:1.2rem}
+  .bubble p{font-size:1rem}
+  .stage{grid-row:2}
+  .logo{height:34px}
+  .tool.hide-s{display:none}
+  .tile .g{font-size:3rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a href="#welcome" aria-label="Teacher Yasmina, home"><img class="logo" src="img/logo.png" alt="Teacher Yasmina"></a>
+    <div class="spacer"></div>
+    <details class="set" id="settings">
+      <summary class="tool" role="button">Sound &amp; fonts</summary>
+      <div class="panel">
+        <label for="voiceSel">Arabic voice<select id="voiceSel"></select></label>
+        <label for="rateSel">Speed<select id="rateSel"><option value="0.5">Very slow</option><option value="0.7" selected>Slow</option><option value="0.9">Normal</option></select></label>
+        <label for="fontSel">Arabic marks font<select id="fontSel"><option value="classic" selected>Classic (clear marks)</option><option value="cute">Cute (matches the theme)</option></select></label>
+        <p class="vnote" id="vnote"></p>
+        <button class="btn ghost" id="testVoice" type="button">Test voice: أَهْلًا</button>
+      </div>
+    </details>
+    <details class="set" id="book">
+      <summary class="tool" role="button">Stickers <span id="bookn">0/10</span></summary>
+      <div class="panel"><p class="vnote">Finish a lesson to win its sticker.</p><div class="shelf" id="shelf"></div></div>
+    </details>
+    <button class="tool hide-s" id="themeBtn" type="button" aria-label="Switch light or dark">Light / Dark</button>
+  </div>
+  <nav class="chips" id="chips" aria-label="Lessons"></nav>
+</header>
+
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<footer class="steps">
+  <div class="fbar">
+    <button class="btn ghost" id="back" type="button">‹ Back</button>
+    <div class="dots" id="dots"></div>
+    <button class="btn" id="next" type="button">Next ›</button>
+  </div>
+</footer>
+<p class="credit">© Teacher Yasmina · Made with love for learners of Arabic</p>
+<div class="toast" id="toast" hidden></div>
+<div class="reward" id="reward" hidden></div>
+
+<script>
+(function(){
+'use strict';
+var F='َ',K='ِ',D='ُ',SH='ّ',SK='ْ',TF='ً',TK='ٍ',TD='ٌ',DA='ٰ',TT='ـ';
+var $=function(s,r){return (r||document).querySelector(s)};
+var SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
+
+/* ---- letters: ch, Arabic name (spoken), English name, sound, extra hint ---- */
+var L=[
+['ا','أَلِف','alif','a','A tall line. It carries a vowel or stretches a sound.'],
+['ب','بَاء','baa','b','Like b in book.'],
+['ت','تَاء','taa','t','Like t in tea.'],
+['ث','ثَاء','thaa','th','Like th in think.'],
+['ج','جِيم','jeem','j','Like j in jam.'],
+['ح','حَاء','Haa','ḥ','A soft, breathy h from the throat.'],
+['خ','خَاء','khaa','kh','Like ch in Scottish loch.'],
+['د','دَال','daal','d','Like d in door.'],
+['ذ','ذَال','dhaal','dh','Like th in this.'],
+['ر','رَاء','raa','r','A quick rolled r.'],
+['ز','زَاي','zaay','z','Like z in zoo.'],
+['س','سِين','seen','s','Like s in sun.'],
+['ش','شِين','sheen','sh','Like sh in shop.'],
+['ص','صَاد','Saad','ṣ','A heavy, deep s.'],
+['ض','ضَاد','Daad','ḍ','A heavy, deep d.'],
+['ط','طَاء','Taa','ṭ','A heavy, deep t.'],
+['ظ','ظَاء','Dhaa','ẓ','A heavy, deep dh.'],
+['ع','عَيْن','ayn','ʿ','A sound squeezed from the middle of the throat.'],
+['غ','غَيْن','ghayn','gh','Like a gentle gargle.'],
+['ف','فَاء','faa','f','Like f in fan.'],
+['ق','قَاف','qaaf','q','A deep k from the back of the throat.'],
+['ك','كَاف','kaaf','k','Like k in kite.'],
+['ل','لَام','laam','l','Like l in lamp.'],
+['م','مِيم','meem','m','Like m in moon.'],
+['ن','نُون','noon','n','Like n in nose.'],
+['ه','هَاء','haa','h','Like h in hat.'],
+['و','وَاو','waaw','w','Like w in water.'],
+['ي','يَاء','yaa','y','Like y in yes.']
+];
+var FAMS=[['ب','ت','ث'],['ج','ح','خ'],['د','ذ'],['ر','ز'],['س','ش'],['ص','ض'],['ط','ظ'],['ع','غ'],['ف','ق']];
+function byCh(c){for(var i=0;i<L.length;i++)if(L[i][0]===c)return L[i];}
+
+/* ---- build a syllable for a letter and a kind. returns {g,r} or null ---- */
+var KINDS={
+ a:{n:'Fatha',v:'a'}, i:{n:'Kasra',v:'i'}, u:{n:'Damma',v:'u'},
+ aa:{n:'Alif',v:'aa'}, ii:{n:'Yaa',v:'ee'}, uu:{n:'Waw',v:'oo'},
+ sh:{n:'Shadda'}, sk:{n:'Sukoon'}, an:{n:'Fathatan',v:'an'}, in:{n:'Kasratan',v:'in'}, un:{n:'Dammatan',v:'un'}
+};
+function syl(ch,k){
+  var isA=ch==='ا', s=byCh(ch)[3], base=isA?'أ':ch, v=KINDS[k].v, rr=isA?'':s;
+  switch(k){
+   case 'a': return {g:base+F,r:rr+'a'};
+   case 'i': return {g:base+K,r:rr+'i'};
+   case 'u': return {g:base+D,r:rr+'u'};
+   case 'aa': return {g:isA?'آ':ch+F+'ا',r:rr+'aa'};
+   case 'ii': return {g:base+K+'ي',r:rr+'ee'};
+   case 'uu': return {g:base+D+'و',r:rr+'oo'};
+   case 'an': return {g:isA?'أ'+TF:ch+TF+'ا',r:rr+'an'};
+   case 'in': return {g:base+TK,r:rr+'in'};
+   case 'un': return {g:base+TD,r:rr+'un'};
+   case 'sh': return isA?null:{g:ch+SH+F,r:s+s+'a'};
+   case 'sk': return isA?null:{g:'أَ'+ch+SK,r:'a'+s};
+  }
+}
+
+/* ---- audio ---- */
+var voice=null, rate=0.7, canSpeak=('speechSynthesis' in window), queue=[], playing=false;
+function voices(){return canSpeak?speechSynthesis.getVoices().filter(function(v){return /^ar/i.test(v.lang)}):[]}
+function fillVoices(){
+  var sel=$('#voiceSel'), vs=voices(); sel.innerHTML='';
+  vs.forEach(function(v,i){var o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});
+  var saved=store('voice');
+  var idx=0; vs.forEach(function(v,i){if(v.name===saved)idx=i});
+  if(vs.length){voice=vs[idx];sel.value=idx;$('#vnote').textContent='Using: '+voice.name+'. If a sound is not clear, try another voice here.'}
+  else{voice=null;$('#vnote').textContent=canSpeak?'No Arabic voice found yet. Add an Arabic voice in your device settings (text-to-speech), then reload.':'This browser cannot play speech. Try Chrome, Edge or Safari.'}
+}
+function toast(t){var e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},3200)}
+function stop(){queue=[];playing=false;if(canSpeak)speechSynthesis.cancel();document.querySelectorAll('.on').forEach(function(e){e.classList.remove('on')})}
+function speak(text,el,done){
+  if(!canSpeak){toast('This browser cannot play speech.');return}
+  speechSynthesis.cancel();
+  document.querySelectorAll('.on').forEach(function(e){e.classList.remove('on')});
+  var u=new SpeechSynthesisUtterance(text);u.lang=voice?voice.lang:'ar-SA';if(voice)u.voice=voice;u.rate=rate;u.pitch=1;
+  if(el)el.classList.add('on');
+  u.onend=u.onerror=function(){if(el)el.classList.remove('on');if(done)done()};
+  if(!voices().length&&!speak.warned){speak.warned=1;toast('No Arabic voice on this device yet. Open "Sound & fonts" for help.')}
+  speechSynthesis.speak(u);
+}
+function playAll(items){ // items: [{text,el}]
+  stop();playing=true;var i=0;
+  (function next(){if(!playing||i>=items.length){playing=false;return}var it=items[i++];if(it.el&&it.el.scrollIntoView)it.el.scrollIntoView({block:'nearest',behavior:'smooth'});speak(it.text,it.el,function(){setTimeout(next,250)})})();
+}
+function store(k,v){try{if(v===undefined)return localStorage.getItem('yas_'+k);localStorage.setItem('yas_'+k,v)}catch(e){return null}}
+
+/* ---- stage builders ---- */
+function spk(t,cls){return '<button class="spk '+(cls||'')+'" type="button" data-say="'+t+'" aria-label="Listen">'+SPK+'</button>'}
+function bigWord(ar,rom,mean){return '<div class="center"><p class="big arh">'+ar+'</p><p class="rom-big rom">'+rom+'</p>'+(mean?'<p class="sub">'+mean+'</p>':'')+spk(ar)+'</div>'}
+function tileBtn(g,l,say,cls){return '<button class="tile '+(cls||'')+'" type="button" data-say="'+say+'"><span class="g arh">'+g+'</span><span class="l rom">'+l+'</span></button>'}
+function tile(g,l,cls){return '<div class="tile '+(cls||'')+'"><span class="g arh">'+g+'</span><span class="l rom">'+l+'</span></div>'}
+/* build: pieces joined by +, result revealed by button */
+function build(parts,res,btn){
+  var h='<div class="eq">';
+  parts.forEach(function(p,i){if(i)h+='<span class="op">+</span>';h+=tile(p[0],p[1])});
+  h+='<span class="op opres">=</span>';
+  h+='<span class="res">'+tileBtn(res[0],res[1],res[0],'')+'</span></div>';
+  h+='<div class="row" style="margin-top:14px"><button class="btn hideafter" type="button" data-reveal="'+res[0]+'">'+btn+'</button></div>';
+  return '<div data-build>'+h+'</div>';
+}
+function compare(list){return '<div class="eq">'+list.map(function(x){return tileBtn(x[0],x[1],x[0])}).join('')+'</div>'}
+function words(list){return '<div class="words">'+list.map(function(w){return '<div class="word"><span class="g arh">'+w[0]+'</span><span class="rom-big rom" style="font-size:1.2rem">'+w[1]+'</span><span class="m">'+w[2]+'</span>'+spk(w[0])+'</div>'}).join('')+'</div>'}
+var gridState={};
+function gridHTML(kind){
+  var h='<div class="readout" id="readout"><div class="t center"><p class="sub">Tap a letter. Listen, then say it out loud.</p></div></div>';
+  h+='<div class="grid" id="grid">';
+  L.forEach(function(l,i){
+    var s=kind==='letters'?{g:l[0],r:l[3]}:syl(l[0],kind);
+    if(!s){h+='<div class="cell na" aria-disabled="true"><span class="g arh">'+l[0]+'</span><span class="r rom">—</span></div>';return}
+    h+='<button class="cell" type="button" data-cell="'+i+'" data-k="'+kind+'"><span class="g '+(kind==='letters'?'ar':'arh')+'">'+s.g+'</span><span class="r rom">'+s.r+'</span></button>';
+  });
+  h+='</div><div class="row" style="margin-top:14px"><button class="btn ghost" type="button" data-playall="'+kind+'">▶ Hear them all</button><button class="btn ghost" type="button" data-stop>Stop</button></div>';
+  return h;
+}
+function tabGrid(kinds,labels){
+  var k=gridState.tab&&kinds.indexOf(gridState.tab)>-1?gridState.tab:kinds[0];
+  var h='<div class="tabs" role="group">';
+  kinds.forEach(function(x,i){h+='<button type="button" data-tab="'+x+'" aria-pressed="'+(x===k)+'">'+labels[i]+'</button>'});
+  return h+'</div><div id="gridbox">'+gridHTML(k)+'</div>';
+}
+
+/* ---- lessons ---- */
+var N=function(a){return a};
+var LESSONS=[
+{id:'welcome',name:'Welcome',ar:'أَهْلًا',steps:[
+ {pose:'wave',title:'Hello! I am Yasmina.',say:'<p>Welcome to our little Arabic classroom. I am so happy you are here!</p><p>In Arabic we say <b>ahlan wa sahlan</b>. It means “welcome”. Tap the speaker to hear it.</p>',
+  stage:function(){return bigWord('أَهْلًا وَسَهْلًا','ahlan wa sahlan','Welcome')}},
+ {pose:'book-open',title:'Here is our plan.',say:'<p>Together we will learn to read Arabic, one small step at a time.</p><p>We start with the <b>28 letters</b>. Then we add the little marks that tell us how to say them. Tap any step to peek ahead.</p>',
+  stage:function(){return '<div class="path">'+LESSONS.slice(1).map(function(l,i){return '<a href="#'+l.id+'"><span class="a">'+l.glyph+'</span><b>'+(i+1)+'. '+l.name+'</b><small>'+l.blurb+'</small></a>'}).join('')+'</div>'}},
+ {pose:'idea-point',title:'How we will learn.',say:'<p>I will explain each idea, then you try it yourself. Take all the time you need.</p>',
+  stage:function(){return '<div class="tips"><div class="tip"><b>Tap to listen</b><span>'+spk('أَهْلًا')+'</span><span class="sub">Every speaker button plays clear Arabic.</span></div><div class="tip"><b>Arabic goes right to left</b><span class="dir"><span class="arrow">← starts here</span><span class="ar" style="font-size:2.4rem">ب ا</span></span><span class="sub">We read from the right side of the page.</span></div><div class="tip"><b>Use Back and Next</b><span class="btn ghost" style="pointer-events:none">‹ Back</span><span class="sub">At the bottom, any time.</span></div></div>'}},
+ {pose:'thumbs-wink',title:'Ready? Let us meet the letters!',say:'<p>Arabic letters look different from English ones, but you will know them all soon. I promise!</p>',
+  stage:function(){return '<div class="center"><p class="big ar" style="font-size:clamp(3rem,10vw,5rem)">أ ب ت ث ج</p><a class="btn" href="#letters" style="text-decoration:none">Start with the letters ›</a></div>'}}
+]},
+{id:'letters',name:'Letters',ar:'الحُرُوف',glyph:'ب',blurb:'All 28 letters',steps:[
+ {pose:'explain-side',title:'28 letters, right to left.',say:'<p>The Arabic alphabet has <b>28 letters</b>. We read from <b>right to left</b>, so the first letter, <b>alif</b>, sits on the right.</p><p>Tap the letters to hear their names.</p>',
+  stage:function(){return '<div class="center"><div class="dir"><span class="arrow">start here →</span><div class="eq" style="direction:rtl">'+['ا','ب','ت','ث'].map(function(c){var l=byCh(c);return tileBtn('<span class="ar">'+c+'</span>',l[2],l[1])}).join('')+'</div></div><p class="sub">alif, baa, taa, thaa …</p></div>'}},
+ {pose:'pointer-book',title:'Look-alikes.',say:'<p>Many letters share one shape. <b>Only the dots change</b>. Each little row is a family. Tap a letter to hear its name.</p>',
+  stage:function(){return '<div class="fam">'+FAMS.map(function(f){return '<div class="famrow">'+f.map(function(c){return '<button type="button" data-say="'+byCh(c)[1]+'">'+c+'</button>'}).join('')+'</div>'}).join('')+'</div><p class="hint">Example: ب has one dot below, ت has two dots above, ث has three dots above.</p>'}},
+ {pose:'book-open',title:'Meet all 28.',say:'<p>Here they are, in order. Tap a letter to hear its name. The small text shows its sound.</p>',
+  stage:function(){return gridHTML('letters')}}
+]},
+{id:'fatha',name:'Fatha',ar:'فَتْحَة',glyph:'بَ',blurb:'Short “a” above',steps:[
+ {pose:'explain-side',title:'Meet the fatha.',say:'<p>A <b>fatha</b> is a tiny slanted line <b>above</b> a letter. It tells us to say the letter with a short <b>“a”</b>.</p><p>Tap the button to add it to the letter baa.</p>',
+  stage:function(){return build([['ب','letter'],[TT+F,'fatha']],['بَ','ba'],'Add the fatha')}},
+ {pose:'idea-point',title:'Same line, new letters.',say:'<p>The fatha works on <b>every</b> letter. Say each one with me, slowly. Short and light: ta, tha, ja, ḥa.</p>',
+  stage:function(){return compare([['تَ','ta'],['ثَ','tha'],['جَ','ja'],['حَ','ḥa']])}},
+ {pose:'book-open',title:'All the letters with fatha.',say:'<p>Tap each one, listen, and say it out loud. You can also press “Hear them all”.</p>',
+  stage:function(){return gridHTML('a')}},
+ {pose:'pointer-book',title:'Real words.',say:'<p>Now find the fatha in real Arabic words. Every sound here is a short “a”.</p>',
+  stage:function(){return words([['جَمَل','jamal','camel'],['قَمَر','qamar','moon'],['شَجَرَة','shajara','tree'],['وَلَد','walad','boy']])}}
+]},
+{id:'kasra',name:'Kasra',ar:'كَسْرَة',glyph:'بِ',blurb:'Short “i” below',steps:[
+ {pose:'explain-wide',title:'Meet the kasra.',say:'<p>A <b>kasra</b> is a tiny slanted line <b>below</b> a letter. It gives a short <b>“i”</b>, like in “sit”.</p>',
+  stage:function(){return build([['ب','letter'],[TT+K,'kasra']],['بِ','bi'],'Add the kasra')}},
+ {pose:'idea-point',title:'Above or below?',say:'<p>Same letter, different mark. The fatha is above and says “a”. The kasra is below and says “i”. Listen to both.</p>',
+  stage:function(){return compare([['بَ','ba'],['بِ','bi'],['تَ','ta'],['تِ','ti']])}},
+ {pose:'book-open',title:'All the letters with kasra.',say:'<p>Tap each letter. Say it short and clear.</p>',
+  stage:function(){return gridHTML('i')}},
+ {pose:'pointer-book',title:'Real words.',say:'<p>Every vowel in these words is a short “i”.</p>',
+  stage:function(){return words([['عِنَب','ʿinab','grapes'],['إِبِل','ibil','camels'],['ثِمَر','thimar','fruits']])}}
+]},
+{id:'damma',name:'Damma',ar:'ضَمَّة',glyph:'بُ',blurb:'Short “u” above',steps:[
+ {pose:'explain-side',title:'Meet the damma.',say:'<p>A <b>damma</b> looks like a tiny curl <b>above</b> a letter. It gives a short <b>“u”</b>, like in “put”.</p>',
+  stage:function(){return build([['ب','letter'],[TT+D,'damma']],['بُ','bu'],'Add the damma')}},
+ {pose:'clap',title:'All three together.',say:'<p>You know the three short vowels now! Fatha says <b>a</b>, kasra says <b>i</b>, damma says <b>u</b>. Say them in a row.</p>',
+  stage:function(){return compare([['بَ','ba'],['بِ','bi'],['بُ','bu']])+'<p class="hint">Try it with another letter: سَ سِ سُ (sa, si, su).</p>'}},
+ {pose:'book-open',title:'All the letters with damma.',say:'<p>Tap each letter. Keep the “u” short and round.</p>',
+  stage:function(){return gridHTML('u')}},
+ {pose:'pointer-book',title:'Real words.',say:'<p>Every vowel here is a short “u”.</p>',
+  stage:function(){return words([['كُرَة','kura','ball'],['كُتُب','kutub','books'],['جُزَر','juzar','carrots']])}}
+]},
+{id:'madd',name:'Madd',ar:'المَدّ',glyph:'بَا',blurb:'Stretching vowels',steps:[
+ {pose:'explain-side',title:'Madd means stretch.',say:'<p>Sometimes we <b>hold</b> a vowel for two beats. That is <b>madd</b>.</p><p>Put an <b>alif</b> after a fatha, and the short “a” becomes a long “aa”.</p>',
+  stage:function(){return build([['بَ','ba'],['ا','alif']],['بَا','baa'],'Stretch it')+'<div class="beats" aria-hidden="true"><i></i><i></i></div>'}},
+ {pose:'explain-wide',title:'Three stretching letters.',say:'<p>Three letters can stretch a vowel: <b>alif</b> after a fatha, <b>yaa</b> after a kasra, and <b>waw</b> after a damma. Listen to all three.</p>',
+  stage:function(){return compare([['بَا','baa'],['بِي','bee'],['بُو','boo']])+'<p class="hint">Hold each one for two beats: baa-aa, bee-ee, boo-oo.</p>'}},
+ {pose:'book-open',title:'Stretch every letter.',say:'<p>Choose a stretch, then tap the letters. Alif and its friends use a carrier, so you will see آ for “aa”.</p>',
+  stage:function(){return tabGrid(['aa','ii','uu'],['Fatha + alif (aa)','Kasra + yaa (ee)','Damma + waw (oo)'])}},
+ {pose:'pointer-book',title:'Words with madd.',say:'<p>Find the long vowel in each word. Say it slowly and hold it.</p>',
+  stage:function(){return words([['بَاب','baab','door'],['فِيل','feel','elephant'],['نُور','noor','light'],['كِتَاب','kitaab','book']])}},
+ {pose:'idea-point',title:'A tiny alif above.',say:'<p>Sometimes the stretch is written as a <b>tiny alif above the letter</b>. It is a madd, too. You will meet it in very common words.</p>',
+  stage:function(){return words([['ه'+F+DA+'ذَا','haadhaa','this'],['ذ'+F+DA+'لِكَ','dhaalika','that']])}},
+ {pose:'tea-calm',title:'Longer stretches (a preview).',say:'<p>Some madd are even longer, about four to six beats. This happens when a hamza or a doubled letter follows the stretch. You will practise these with tajweed. For now, just listen.</p>',
+  stage:function(){return words([['جَاءَ','jaaʾa','he came'],['الضَّالِّينَ','aḍ-ḍaallīn','the lost ones']])}}
+]},
+{id:'shadda',name:'Shadda',ar:'شَدَّة',glyph:'بّ',blurb:'Double letters',steps:[
+ {pose:'explain-side',title:'Meet the shadda.',say:'<p>A <b>shadda</b> looks like a tiny “w” above a letter. It means the letter is <b>doubled</b>. Press the sound twice: <b>b-ba</b>.</p>',
+  stage:function(){return build([['بَ','ba'],[TT+SH,'shadda']],['بَّ','bba'],'Double it')}},
+ {pose:'book-open',title:'Doubled letters.',say:'<p>Every letter can have a shadda. We show it here with a fatha. Tap and listen to the little pause in the middle.</p>',
+  stage:function(){return gridHTML('sh')+'<p class="hint">Alif cannot be doubled, so it is greyed out.</p>'}},
+ {pose:'pointer-book',title:'Real words.',say:'<p>Look for the tiny “w” in each word.</p>',
+  stage:function(){return words([['أُمّ','umm','mother'],['جَنَّة','janna','garden'],['سُلَّم','sullam','ladder'],['مَرَّة','marra','one time']])}}
+]},
+{id:'sukoon',name:'Sukoon',ar:'سُكُون',glyph:'بْ',blurb:'No vowel',steps:[
+ {pose:'explain-wide',title:'Meet the sukoon.',say:'<p>A <b>sukoon</b> is a tiny circle above a letter. It means <b>no vowel</b>. The letter stops, quietly.</p><p>Here the letter baa has a sukoon: <b>a + b = ab</b>.</p>',
+  stage:function(){return build([['أَ','a'],['ب','letter'],[TT+SK,'sukoon']],['أَبْ','ab'],'Add the sukoon')}},
+ {pose:'book-open',title:'Every letter can stop.',say:'<p>Each one starts with “a” and then stops on the letter. Tap and say them.</p>',
+  stage:function(){return gridHTML('sk')+'<p class="hint">Alif does not take a sukoon, so it is greyed out.</p>'}},
+ {pose:'pointer-book',title:'Real words.',say:'<p>Find the small circle in each word. It sits where the sound stops.</p>',
+  stage:function(){return words([['شَمْس','shams','sun'],['كَلْب','kalb','dog'],['بَحْر','baḥr','sea'],['بَيْت','bayt','house']])}}
+]},
+{id:'tanween',name:'Tanween',ar:'تَنْوِين',glyph:'بً',blurb:'Ending with “n”',steps:[
+ {pose:'explain-side',title:'Meet tanween.',say:'<p><b>Tanween</b> is a double mark at the <b>end of a word</b>. It adds an <b>“n”</b> sound: <b>an</b>, <b>in</b>, <b>un</b>.</p><p>With the double fatha, we usually add a silent alif after the letter.</p>',
+  stage:function(){return compare([['بًا','ban'],['بٍ','bin'],['بٌ','bun']])+'<p class="hint">Double fatha = an. Double kasra = in. Double damma = un.</p>'}},
+ {pose:'book-open',title:'Tanween on every letter.',say:'<p>Pick a kind of tanween, then tap the letters.</p>',
+  stage:function(){return tabGrid(['an','in','un'],['Double fatha (an)','Double kasra (in)','Double damma (un)'])}},
+ {pose:'pointer-book',title:'One word, three endings.',say:'<p>The same word, <b>kitaab</b>, changes its ending. The “n” sound is added at the very end.</p>',
+  stage:function(){return words([['كِتَابٌ','kitaabun','a book'],['كِتَابًا','kitaaban','a book'],['كِتَابٍ','kitaabin','a book']])}}
+]},
+{id:'practice',name:'Practice',ar:'تَمْرِين',glyph:'✓',blurb:'Quick quiz',steps:[
+ {pose:'thumbs-wink',title:'Quiz time!',say:'<p>I will show you a syllable. Pick how it sounds. You can listen first. Ten questions, no pressure.</p>',
+  stage:function(){return '<div id="quiz"></div>'}}
+]}
+];
+var ORDER=['welcome','letters','fatha','kasra','damma','sukoon','tanween','madd','shadda','practice'];
+LESSONS=ORDER.map(function(id){return LESSONS.filter(function(l){return l.id===id})[0]});
+LESSONS.forEach(function(l,i){l.i=i});
+var REWARD={welcome:['bow-light','Welcome bow'],letters:['books-stack','Letter books'],fatha:['star-solid','Fatha star'],kasra:['clover','Kasra clover'],damma:['heart-solid','Damma heart'],sukoon:['mug-heart','Sukoon cup'],tanween:['butterfly','Tanween butterfly'],madd:['rainbow-heart','Madd rainbow'],shadda:['cherries','Shadda cherries'],practice:['badge-good-days-ahead','Quiz badge']};
+var DECO={welcome:['sparkle','flower-simple'],letters:['leaf-sprig-curved','daisy-green'],fatha:['star-stitched','sparkle'],kasra:['frog-face','cloud'],damma:['heart-gingham','flowers-trio'],sukoon:['mushroom','smiley'],tanween:['boba-drink','sparkle'],madd:['succulent-pot','badge-keep-going'],shadda:['sticky-note-you-got-this','flower-simple'],practice:['speech-be-kind','smiley-wavy']};
+var BURST=['sparkle','star-solid','heart-solid','flower-simple','clover'];
+function burst(el){
+  if(!el||!el.getBoundingClientRect)return;var r=el.getBoundingClientRect();
+  for(var i=0;i<3;i++){var im=document.createElement('img');im.className='burst';im.alt='';im.src='img/s-'+BURST[Math.floor(Math.random()*BURST.length)]+'.webp';
+    im.style.left=(r.left+r.width/2-17+(Math.random()*40-20))+'px';im.style.top=(r.top+r.height/2-17)+'px';im.style.setProperty('--dx',(Math.random()*90-45)+'px');im.style.setProperty('--r',(Math.random()*60-30)+'deg');
+    document.body.appendChild(im);setTimeout(function(n){n.remove()},1000,im)}
+}
+function updateBook(){
+  var d=done(),n=0,h='';
+  LESSONS.forEach(function(l){var got=!!d[l.id];if(got)n++;var s=REWARD[l.id];h+='<div class="slot'+(got?'':' lock')+'" title="'+s[1]+'"><img src="img/s-'+s[0]+'.webp" alt=""><span>'+l.name+'</span></div>'});
+  var sh=$('#shelf');if(sh)sh.innerHTML=h;var bn=$('#bookn');if(bn)bn.textContent=n+'/'+LESSONS.length;
+}
+function showReward(id){
+  var s=REWARD[id],r=$('#reward');
+  r.innerHTML='<div class="card"><img src="img/s-'+s[0]+'.webp" alt=""><b>New sticker!</b><span>'+s[1]+'</span><span class="sub">Great work. Keep going!</span><button class="btn" type="button" data-closereward>Yay!</button></div>';
+  r.hidden=false;clearTimeout(showReward.t);showReward.t=setTimeout(function(){r.hidden=true},5000);
+}
+function complete(id){
+  var was=done()[id];markDone(id);
+  var a=document.querySelector('#chips a[data-id="'+id+'"]');if(a)a.classList.add('done');
+  updateBook();if(!was)setTimeout(function(){showReward(id)},500);
+}
+
+/* ---- quiz ---- */
+var Q=null;
+var QKINDS=['a','i','u','aa','ii','uu','sh','sk','an','in','un'];
+function newQuiz(){
+  Q={n:0,score:0,list:[]};
+  for(var i=0;i<10;i++){
+    var k=QKINDS[Math.floor(Math.random()*QKINDS.length)], c,s,guard=0;
+    do{c=L[Math.floor(Math.random()*L.length)][0];s=syl(c,k);guard++}while(!s&&guard<50);
+    var opts=[s.r],tries=0;
+    while(opts.length<3&&tries<60){tries++;var kk=QKINDS[Math.floor(Math.random()*QKINDS.length)];var d=syl(c,kk);if(d&&opts.indexOf(d.r)<0)opts.push(d.r)}
+    opts.sort(function(){return Math.random()-.5});
+    Q.list.push({g:s.g,r:s.r,opts:opts});
+  }
+}
+function renderQuiz(){
+  var box=$('#quiz');if(!box)return;
+  if(!Q)newQuiz();
+  if(Q.n>=Q.list.length){
+    var good=Q.score>=8;
+    box.innerHTML='<div class="center"><p class="big" style="font-size:3rem;margin:0">'+Q.score+' / '+Q.list.length+'</p><p class="rom-big">'+(good?'Mashaa Allah, wonderful!':'Good practice! Try again.')+'</p><div class="row"><button class="btn" type="button" data-quizagain>Play again</button><a class="btn ghost" style="text-decoration:none" href="#letters">Review the letters</a></div></div>';
+    setPose(good?'cheer':'clap');complete('practice');return;
+  }
+  var q=Q.list[Q.n];
+  box.innerHTML='<div class="meter"><i style="width:'+(Q.n/Q.list.length*100)+'%"></i></div><div class="center"><p class="sub">Question '+(Q.n+1)+' of '+Q.list.length+'</p><p class="big arh" style="font-size:clamp(4rem,14vw,6.5rem)">'+q.g+'</p>'+spk(q.g)+'</div><div class="quiz-opts">'+q.opts.map(function(o){return '<button class="opt rom" type="button" data-opt="'+o+'">'+o+'</button>'}).join('')+'</div>';
+}
+
+/* ---- app state / render ---- */
+var cur=LESSONS[0], step=0, seen={};
+function done(){try{return JSON.parse(store('done')||'{}')}catch(e){return {}}}
+function markDone(id){var d=done();d[id]=1;store('done',JSON.stringify(d))}
+function buildChips(){
+  var d=done();
+  $('#chips').innerHTML=LESSONS.map(function(l){return '<a href="#'+l.id+'" data-id="'+l.id+'" class="'+(d[l.id]?'done':'')+'"><span>'+l.name+'</span><span class="a">'+l.ar+'</span></a>'}).join('');
+}
+function setPose(p){var img=$('#pose');if(img&&img.dataset.p!==p){img.dataset.p=p;img.src='img/y-'+p+'.webp'}}
+function render(animate){
+  var s=cur.steps[step], app=$('#app');
+  stop();
+  var h='<section class="lesson"><div class="teacher"><img id="pose" data-p="'+s.pose+'" src="img/y-'+s.pose+'.webp" alt="Yasmina the teacher"><span class="tag">Yasmina</span></div><div class="talk"><div class="bubble"><h2>'+s.title+'</h2>'+s.say+'</div><div class="stage" id="stage">'+s.stage()+'</div></div></section>';
+  app.innerHTML=h;
+  if(cur.id==='practice')renderQuiz();
+  var dc=DECO[cur.id]||DECO.welcome,sw=step%2;
+  $('#stage').insertAdjacentHTML('afterbegin','<img class="deco tr" alt="" src="img/s-'+dc[sw]+'.webp"><img class="deco bl" alt="" src="img/s-'+dc[1-sw]+'.webp">');
+  // chips + dots + buttons
+  document.querySelectorAll('#chips a').forEach(function(a){
+    var on=a.dataset.id===cur.id;if(on){a.setAttribute('aria-current','page');a.scrollIntoView({inline:'center',block:'nearest'})}else a.removeAttribute('aria-current')
+  });
+  var dots='';cur.steps.forEach(function(_,i){dots+='<button type="button" data-goto="'+i+'" aria-label="Step '+(i+1)+'"><i class="'+(i===step?'on':(seen[cur.id+i]?'seen':''))+'"></i></button>'});
+  $('#dots').innerHTML=dots;
+  seen[cur.id+step]=1;
+  var last=step===cur.steps.length-1,first=step===0&&cur.i===0;
+  $('#back').disabled=first;
+  var nx=$('#next');nx.disabled=last&&cur.i===LESSONS.length-1;
+  nx.textContent=last?(cur.i<LESSONS.length-1?'Next: '+LESSONS[cur.i+1].name+' ›':'Done'):'Next ›';
+  if(last&&cur.id!=='practice')complete(cur.id);
+  if(animate!==false)window.scrollTo({top:0,behavior:'smooth'});
+}
+function route(){
+  var id=(location.hash||'#welcome').slice(1), l=LESSONS.filter(function(x){return x.id===id})[0]||LESSONS[0];
+  cur=l;step=0;gridState={};render();
+}
+function go(dir){
+  if(dir>0){ if(step<cur.steps.length-1){step++;render();} else if(cur.i<LESSONS.length-1){location.hash=LESSONS[cur.i+1].id} }
+  else { if(step>0){step--;render();} else if(cur.i>0){location.hash=LESSONS[cur.i-1].id} }
+}
+
+/* ---- events ---- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button,a');if(!t)return;
+  if(t.id==='next')return go(1);
+  if(t.id==='back')return go(-1);
+  if(t.dataset.goto!==undefined){step=+t.dataset.goto;return render()}
+  if(t.dataset.stop!==undefined)return stop();
+  if(t.dataset.quizagain!==undefined){Q=null;setPose('wave');return renderQuiz()}
+  if(t.dataset.opt!==undefined&&Q){
+    if(t.classList.contains('right')||t.classList.contains('wrong'))return;
+    var q=Q.list[Q.n],ok=t.dataset.opt===q.r,box=$('#quiz');
+    box.querySelectorAll('.opt').forEach(function(o){o.disabled=true;if(o.dataset.opt===q.r)o.classList.add('right')});
+    if(ok){Q.score++;setPose('thumbs-wink');burst(t)}else{t.classList.add('wrong');setPose('tea-calm')}
+    speak(q.g);
+    setTimeout(function(){Q.n++;if(Q.n<Q.list.length)setPose('book-open');renderQuiz()},1500);return;
+  }
+  if(t.dataset.reveal!==undefined){var st=t.closest('.stage');st.classList.add('shown');burst(t);speak(t.dataset.reveal);return}
+  if(t.dataset.tab){gridState.tab=t.dataset.tab;t.parentNode.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b===t)});$('#gridbox').innerHTML=gridHTML(t.dataset.tab);return}
+  if(t.dataset.cell!==undefined){
+    var l=L[+t.dataset.cell],k=t.dataset.k,s=k==='letters'?{g:l[0],r:l[3]}:syl(l[0],k);
+    var say=k==='letters'?l[1]:s.g;
+    $('#readout').innerHTML='<span class="g '+(k==='letters'?'ar':'arh')+'">'+s.g+'</span><div class="t center"><p class="rom-big rom">'+s.r+'</p><p class="sub">'+(k==='letters'?l[1]+' · '+l[2]+'<br>'+l[4]:'letter '+l[2])+'</p></div>'+spk(say);
+    burst(t);speak(say,t);return;
+  }
+  if(t.dataset.playall){
+    var kind=t.dataset.playall,items=[];
+    document.querySelectorAll('#grid .cell[data-cell]').forEach(function(c){var l=L[+c.dataset.cell];var s=kind==='letters'?null:syl(l[0],kind);items.push({text:kind==='letters'?l[1]:s.g,el:c})});
+    return playAll(items);
+  }
+  if(t.dataset.closereward!==undefined){$('#reward').hidden=true;return}
+  if(t.dataset.say){burst(t);speak(t.dataset.say,t);return}
+});
+document.addEventListener('keydown',function(e){
+  if(e.target.closest('select,input,textarea'))return;
+  if(e.key==='ArrowRight')go(1); else if(e.key==='ArrowLeft')go(-1);
+});
+window.addEventListener('hashchange',route);
+$('#themeBtn').addEventListener('click',function(){
+  var r=document.documentElement,dark=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);
+  r.dataset.theme=dark?'light':'dark';store('theme',r.dataset.theme);
+});
+$('#voiceSel').addEventListener('change',function(){var vs=voices();voice=vs[+this.value];if(voice)store('voice',voice.name);$('#vnote').textContent='Using: '+(voice?voice.name:'')});
+$('#rateSel').addEventListener('change',function(){rate=+this.value;store('rate',this.value)});
+$('#fontSel').addEventListener('change',function(){document.documentElement.dataset.ar=this.value;store('ar',this.value)});
+$('#testVoice').addEventListener('click',function(){speak('أَهْلًا وَسَهْلًا',this)});
+
+/* ---- init ---- */
+(function(){
+  var t=store('theme');if(t)document.documentElement.dataset.theme=t;
+  var f=store('ar');if(f){document.documentElement.dataset.ar=f;$('#fontSel').value=f}
+  var r=store('rate');if(r){rate=+r;$('#rateSel').value=r}
+  if(canSpeak){fillVoices();speechSynthesis.onvoiceschanged=fillVoices}else fillVoices();
+  buildChips();updateBook();route();
+})();
+})();
+</script>
+
+</body>
+</html>
