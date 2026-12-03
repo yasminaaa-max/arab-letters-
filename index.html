@@ -1,9 +1,9 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Basic Reading Rules</title>
+<title>Teacher Yasmina's Arabic Classroom</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400;500;600;800&family=Playpen+Sans+Arabic:wght@400;700;800&family=Scheherazade+New:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&family=Playpen+Sans:wght@400;500;600;700;800&family=Playpen+Sans+Arabic:wght@400;700;800&family=Scheherazade+New:wght@400;700&display=swap">
 <style>
 :root{
   --bg:#F2F6EA; --card:#FBFCF6; --ink:#2E3D2A; --muted:#5E7157; --sage:#607D51; --sage-2:#849C7D; --line:#CBD8C0; --soft:#E3ECD8; --hi:#FFF6D8; --ok:#3F7A3A; --bad:#A4493E; --on-forest:#FFFFFF;
@@ -60,138 +60,39 @@ main{padding-top:20px}
   .stage{grid-column:1/-1;grid-row:2;padding:14px}
   .deco{width:52px}
 }
+.hcards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.hcard{position:relative;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:26px;padding:16px;transition:transform .15s,border-color .15s}
+.hcard:hover{transform:translateY(-3px);border-color:var(--sage-2)}
+.hcard .ic{grid-row:span 3;width:64px;height:64px;border-radius:20px;background:var(--sage);color:var(--on-forest);display:grid;place-items:center}
+.hcard .ic svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hcard b{font-size:1.2rem;line-height:1.2}
+.hcard span.d{color:var(--muted);font-size:.92rem;line-height:1.35}
+.hcard .m{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:4px}
+.hcard .m i{display:block;height:100%;background:var(--sage);border-radius:99px}
+.hcard .p{font-size:.8rem;font-weight:700;color:var(--muted)}
+.hcard.small .ic{background:var(--soft);color:var(--sage);border:2px solid var(--line)}
+.credit{text-align:center;color:var(--muted);font-size:.85rem;margin:36px 0 0}
+@media (max-width:640px){.hcards{grid-template-columns:1fr}}
 
-[hidden]{display:none!important}
-body{padding-block:0 110px}
-.bar{display:flex;align-items:center;gap:10px;max-width:1080px;margin:0 auto}
-.logo{height:40px;width:auto;display:block}
-:root[data-theme="dark"] .logo{filter:brightness(1.6)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo{filter:brightness(1.6)}}
-.ttl{font-weight:800;color:var(--sage);font-size:1rem;line-height:1.15}
-.ttl small{display:block;font-weight:600;color:var(--muted);font-size:.72rem}
-.spacer{flex:1}
-.tool{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:600;color:var(--muted)}
-details.set{position:relative}
-details.set summary{list-style:none;cursor:pointer}
-details.set summary::-webkit-details-marker{display:none}
-.panel{max-height:75vh;overflow:auto;position:absolute;right:0;top:44px;width:min(330px,calc(100vw - 32px));background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px;box-shadow:0 10px 30px rgba(40,60,30,.18);z-index:40}
-.panel label{font-size:.85rem;font-weight:600;color:var(--muted);display:grid;gap:4px}
-.panel select{font:inherit;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.vnote{font-size:.8rem;color:var(--muted);margin:0}
-nav.chips{display:flex;gap:8px;overflow-x:auto;max-width:1080px;margin:8px auto 0;padding-bottom:4px;scrollbar-width:thin}
-nav.chips a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:700;font-size:.88rem;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-nav.chips a .a{font-family:var(--arh);font-size:1.1rem;color:var(--sage);line-height:1}
-nav.chips a[aria-current="page"]{background:var(--sage);border-color:var(--sage);color:var(--on-forest)}
-nav.chips a[aria-current="page"] .a{color:var(--on-forest)}
-nav.chips a.done::after{content:"✓";color:var(--ok);font-weight:800}
-nav.chips a[aria-current="page"].done::after{color:var(--on-forest)}
-.teacher{top:136px}
-.deco.tr{top:-28px;right:-10px;rotate:10deg}
-.deco.bl{bottom:-24px;left:-12px;rotate:-12deg;animation-delay:-2s}
-.spk{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--sage-2);background:var(--soft);color:var(--sage);padding:0}
-.spk svg{width:22px;height:22px;fill:currentColor}
-.spk.on{background:var(--hi)}
-.big{font-size:clamp(3.2rem,12vw,5.6rem);line-height:1.5;margin:0;text-align:center}
-.center{display:grid;justify-items:center;gap:8px}
-.hud{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
-.hud .meter{flex:1;min-width:120px;height:12px;background:var(--soft);border-radius:99px;overflow:hidden}
-.hud .meter i{display:block;height:100%;background:var(--sage);border-radius:99px;transition:width .4s}
-.hud .chipx{display:flex;align-items:center;gap:4px;font-weight:800;color:var(--sage);background:var(--soft);border-radius:99px;padding:2px 12px 2px 6px}
-.hud .chipx img{width:22px;height:22px}
-.hud .ex{font-weight:700;color:var(--muted);font-size:.9rem}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
-.opt{border:2px solid var(--line);background:var(--bg);border-radius:20px;padding:12px 10px;font-weight:800;font-size:1.1rem;font-family:var(--ui);transition:transform .12s;min-height:56px}
-.opt:hover:not([disabled]){transform:translateY(-2px);border-color:var(--sage-2)}
-.opt.g{font-family:var(--arh);font-size:2.4rem;line-height:1.5;font-weight:400;direction:rtl}
-.opt.right{background:var(--ok);color:var(--on-forest);border-color:var(--ok)}
-.opt.wrong{background:var(--bad);color:var(--on-forest);border-color:var(--bad);animation:shake .4s}
-.opt[disabled]{cursor:default}
-@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.crow{display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:8px 12px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:8px 12px;margin-top:10px}
-.crow .w{font-family:var(--arh);font-size:2.2rem;line-height:1.6;direction:rtl;display:flex;align-items:center;gap:8px;justify-content:center}
-.crow .bs{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
-.bk{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.9rem}
-.bk:hover:not([disabled]){border-color:var(--sage-2)}
-.bk.wrong{background:var(--bad);color:var(--on-forest);border-color:var(--bad);animation:shake .4s}
-.bk.right{background:var(--ok);color:var(--on-forest);border-color:var(--ok)}
-.crow.ok{border-color:var(--ok);background:var(--soft)}
-@media (max-width:520px){.crow{grid-template-columns:1fr}.crow .bs{justify-content:center}}
-.step h3{margin:0 0 6px;font-size:1.2rem;color:var(--sage)}
-.step p{margin:0 0 10px;max-width:64ch}
-.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
-.ex{background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:6px 6px 8px;display:grid;justify-items:center;gap:2px;text-align:center;transition:transform .12s;color:var(--ink)}
-.exb{border:0;background:none;display:grid;justify-items:center;gap:0;text-align:center;width:100%;padding:4px 2px;color:var(--ink)}
-.hus{border:2px solid var(--sage-2);background:var(--soft);color:var(--sage);border-radius:999px;padding:3px 12px;font-weight:700;font-size:.78rem}
-.hus.on{background:var(--hi)}
-.ex .w{font-family:var(--arh);font-size:2.4rem;line-height:1.6;direction:rtl}
-.ex .r{font-weight:800;color:var(--sage);direction:ltr;unicode-bidi:isolate}
-.ex .m{font-size:.85rem;color:var(--muted)}
-.ex .ic{width:20px;height:20px;fill:var(--sage-2);margin-top:2px}
-.srow{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:10px 12px;margin:12px 0}
-.srow b{display:block;font-size:.9rem;color:var(--muted);margin-bottom:6px}
-.lets{display:flex;flex-wrap:wrap;gap:6px;direction:rtl;justify-content:center}
-.lets span{min-width:46px;height:50px;border-radius:12px;display:grid;place-items:center;font-family:var(--arh);font-size:1.8rem;background:var(--soft);padding:0 4px}
-.srow.moon .lets span{background:#E4EEF8;color:#2D4E73}
-.srow.sun .lets span{background:#FBEBC7;color:#7A5200}
-.srow.heavy .lets span{background:#E6DDF0;color:#4E3869}
-.srow.qal .lets span{background:#D9EEE8;color:#1F5C50}
-:root[data-theme="dark"] .srow .lets span{background:var(--soft);color:var(--ink)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .srow .lets span{background:var(--soft);color:var(--ink)}}
-.tipbox{background:var(--hi);border-radius:16px;padding:10px 14px;font-size:.95rem;margin-top:10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.lcard{position:relative;text-decoration:none;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:24px;padding:16px 12px 12px;display:grid;justify-items:center;gap:2px;text-align:center;transition:transform .15s}
-.lcard:hover{transform:translateY(-3px);border-color:var(--sage-2)}
-.lcard .no{position:absolute;top:10px;left:12px;width:30px;height:30px;border-radius:50%;background:var(--sage);color:var(--on-forest);display:grid;place-items:center;font-weight:800}
-.lcard .a{font-family:var(--arh);font-size:1.5rem;line-height:1.7;color:var(--sage);padding-inline:26px;min-height:3.4em;display:grid;align-items:center}
-.lcard b{font-size:.98rem}
-.lcard .st{display:flex;gap:2px;margin-top:4px}
-.lcard .st img{width:22px}
-.lcard .st img.off{filter:grayscale(1) opacity(.25)}
-.meter2{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin:2px 0 14px}
-.meter2 i{display:block;height:100%;background:var(--sage);border-radius:99px;transition:width .4s}
-.sum{display:grid;justify-items:center;gap:10px;text-align:center}
-.sum .stars{display:flex;gap:8px}
-.sum .stars img{width:60px}
-.sum .stars img.off{filter:grayscale(1) opacity(.25)}
-.sum .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
-.burst{position:fixed;width:34px;height:auto;pointer-events:none;z-index:60;animation:floatup .95s ease-out forwards}
-@keyframes floatup{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--dx),-100px) scale(1.2) rotate(var(--r))}}
-.reward{position:fixed;inset:0;display:grid;place-items:center;background:rgba(30,45,25,.5);z-index:60;padding:16px}
-.reward .card{background:var(--card);border:3px solid var(--sage-2);border-radius:30px;padding:22px 30px;text-align:center;display:grid;gap:6px;justify-items:center;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both;max-width:340px}
-.reward img{width:130px;animation:bob 2.4s ease-in-out infinite}
-.reward b{color:var(--sage);font-size:1.3rem}
-footer.bot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:2px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-.fbar{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:46px}
-.fbar .info{font-weight:700;color:var(--muted);font-size:.95rem}
-.fbar .grp{display:flex;gap:8px}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-size:.9rem;z-index:50;max-width:min(92vw,420px);text-align:center}
-@media (max-width:760px){.logo{height:34px}.ttl small{display:none}.opt.g{font-size:2.1rem}.teacher{top:auto}}
+/* shared top bar */
+:root{--ybar-h:58px}
+.ybar{display:flex;align-items:center;gap:8px;max-width:1080px;margin:0 auto}
+.ylogo{flex:0 0 auto;display:block}
+.ylogo img{height:40px;width:auto;display:block}
+:root[data-theme="dark"] .ylogo img{filter:brightness(1.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ylogo img{filter:brightness(1.6)}}
+.ytabs{margin-left:auto;display:flex;gap:2px;min-width:0}
+.ytabs a{display:grid;justify-items:center;gap:1px;min-width:54px;padding:5px 6px 4px;border-radius:14px;text-decoration:none;color:var(--muted);font-family:var(--ui,var(--font));font-weight:700;font-size:.68rem;line-height:1.15}
+.ytabs a:hover{background:var(--soft,var(--pale))}
+.ytabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ytabs a[aria-current="page"]{background:var(--forest,var(--sage));color:var(--on-forest,#fff)}
+.ytabs a:focus-visible{outline:3px solid var(--forest,var(--sage));outline-offset:2px}
+@media (max-width:420px){.ytabs a{min-width:46px;padding-inline:3px}.ylogo img{height:34px}}
+:root[data-motion="reduce"] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.arh,.ar{zoom:var(--ars,1)}
+.arh .arh,.arh .ar,.ar .ar,.ar .arh{zoom:1}
 
 </style>
-<header class="top">
-  <div class="bar">
-    <a href="#home" aria-label="Teacher Yasmina, home"><img class="logo" src="img/logo.png" alt="Teacher Yasmina"></a>
-    <div class="ttl">Basic Reading Rules<small>Read the Mushaf with confidence</small></div>
-    <div class="spacer"></div>
-    <details class="set" id="settings">
-      <summary class="tool" role="button">Settings</summary>
-      <div class="panel">
-        <label for="thSel">Theme<select id="thSel"><option value="auto">Automatic</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-        <label for="afSel">Arabic font<select id="afSel"><option value="auto">Automatic</option><option value="round">Round</option><option value="scheh">Classic</option><option value="naskh">Naskh</option></select></label>
-        <label for="asSel">Arabic size<select id="asSel"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option></select></label>
-        <button class="btn ghost" id="sfxBtn" type="button" aria-pressed="true">Sounds: on</button>
-        <button class="btn ghost" id="typBtn" type="button" aria-pressed="true">Typing effect: on</button>
-      </div>
-    </details>
-  </div>
-  <nav class="chips" id="chips" aria-label="Lessons"></nav>
-</header>
-<main class="wrap" id="app"></main>
-<footer class="bot" id="bot" hidden>
-  <div class="fbar"><span class="info" id="binfo"></span><span class="grp"><button class="btn ghost" id="back" type="button">Back</button><button class="btn" id="act" type="button">Next</button></span></div>
-</footer>
-<div class="toast" id="toast" hidden></div>
-<div class="reward" id="reward" hidden></div>
 <script>
 /* shared settings, voice and top bar for every page */
 window.YS=(function(){
@@ -214,20 +115,16 @@ window.YS=(function(){
   function voices(){return canSpeak?speechSynthesis.getVoices().filter(function(v){return /^ar/i.test(v.lang)}):[]}
   function voice(){var vs=voices();for(var i=0;i<vs.length;i++)if(vs[i].name===st.vname)return vs[i];return vs[0]||null}
   function rate(){return {vslow:.5,slow:.7,normal:.9}[st.speed]||.7}
-  /* returns 'ok' | 'off' | 'unsupported'. fail(reason) is called if the device cannot speak */
-  function speak(text,el,cb,fail){
+  /* returns 'ok' | 'off' | 'unsupported' | 'novoice' */
+  function speak(text,el,cb){
     if(!st.voice){if(cb)cb();return 'off'}
     if(!canSpeak){if(cb)cb();return 'unsupported'}
+    if(!voices().length){if(cb)cb();return 'novoice'}
     speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text),v=voice(),started=false,failed=false;u.lang=v?v.lang:'ar-SA';if(v)u.voice=v;u.rate=rate();
-    function bad(r){if(failed||started)return;failed=true;if(el)el.classList.remove('on');if(fail)fail(r);if(cb)cb()}
+    var u=new SpeechSynthesisUtterance(text),v=voice();u.lang=v?v.lang:'ar-SA';if(v)u.voice=v;u.rate=rate();
     if(el)el.classList.add('on');
-    u.onstart=function(){started=true};
-    u.onend=function(){if(el)el.classList.remove('on');if(cb&&!failed)cb()};
-    u.onerror=function(ev){if(!started)bad(ev&&ev.error||'error');else{if(el)el.classList.remove('on');if(cb)cb()}};
-    speechSynthesis.speak(u);
-    setTimeout(function(){if(!started&&!speechSynthesis.speaking)bad('silent')},2000);
-    return 'ok';
+    u.onend=u.onerror=function(){if(el)el.classList.remove('on');if(cb)cb()};
+    speechSynthesis.speak(u);return 'ok';
   }
   function stop(){if(canSpeak)speechSynthesis.cancel()}
   function rm(){return st.motion==='reduce'||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)}
@@ -235,10 +132,11 @@ window.YS=(function(){
     home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     learn:'<path d="M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v14c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 6v14"/>',
     shapes:'<path d="M3 5v6a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5V5"/><circle cx="12" cy="20" r="1.6" fill="currentColor" stroke="none"/>',
+    rules:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 14l2 2 4-4"/>',
     practice:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
     settings:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'
   };
-  var TABS=[['home','index.html','Home'],['learn','learn.html','Lessons'],['shapes','shapes.html','Shapes'],['practice','practice.html','Practice'],['settings','settings.html','Settings']];
+  var TABS=[['home','index.html','Home'],['learn','learn.html','Lessons'],['shapes','shapes.html','Shapes'],['rules','rules.html','Rules'],['practice','practice.html','Practice'],['settings','settings.html','Settings']];
   function icon(n,cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>'}
   function mount(page){
     var h='<div class="ybar"><a class="ylogo" href="index.html" aria-label="Teacher Yasmina, home"><img src="img/logo.png" alt="Teacher Yasmina"></a><nav class="ytabs" aria-label="Site sections">';
@@ -251,481 +149,44 @@ window.YS=(function(){
 })();
 
 </script>
-<script>
-/* Basic Reading Rules: lesson content. 8 lessons, 10 questions each. */
-var A=function(s){return '<span class="arh">'+s+'</span>'};
-/* mc(prompt, bigArabic, correct, [wrongs], explanation)  tf(prompt, bigArabic, isTrue, explanation)  cls(prompt, buckets, [[word, bucketIndex]], explanation) */
-function mc(q,ar,ok,bad,e){return {t:'mc',q:q,ar:ar||'',ok:ok,bad:bad,e:e}}
-function tf(q,ar,v,e){return {t:'tf',q:q,ar:ar||'',v:v,e:e}}
-function cls(q,b,it,e){return {t:'cls',q:q,b:b,it:it,e:e}}
+<header class="top"><div id="ybar"></div></header>
+<main class="wrap">
+  <section class="lesson">
+    <div class="teacher"><img id="pose" src="img/y-welcome-hearts.webp" alt="Yasmina the teacher"><span class="tag">Yasmina</span></div>
+    <div class="talk">
+      <div class="bubble"><h2 id="bTitle">Hello, I am Yasmina!</h2><p id="bubbleText"></p></div>
+      <div class="stage">
+        <img class="deco tr" alt="" src="img/s-sparkle.webp">
+        <p class="task">What shall we do today?</p>
+        <div class="hcards" id="cards"></div>
+      </div>
+    </div>
+  </section>
+  <p class="credit">© Teacher Yasmina · Arabic for learners from all over the world</p>
+</main>
 
-var LESSONS=[
-/* 1 ---------------------------------------------------------- */
-{id:'l1',n:1,short:'مد',ar:'المَدّ الطَّبِيعِيّ',en:'Natural madd',pose:'explain-side',rew:'star-stitched',
- intro:'Madd means stretch. We begin with the easiest one!',
- steps:[
-  {t:'What is natural madd?',say:'Madd means stretch! Some sounds are long. We hold them for two counts, like two slow claps.',
-   p:'Madd means <b>stretch</b>. Some sounds are not short. You hold them for <b>two counts</b>. Natural madd has three letters: '+A('ا')+' , '+A('و')+' and '+A('ي')+'.',
-   ex:[['بَا','baa','fatha + ا'],['بُو','boo','damma + و'],['بِي','bee','kasra + ي']]},
-  {t:'The rule: match the vowel',say:'The vowel before the madd letter must match it. Fatha with alif, damma with waw, kasra with yaa.',pose:'pointer-book',
-   p:'The letter before the madd letter must carry the <b>matching vowel</b>. The madd letter itself has no mark on it.',
-   ex:[['قَالَ','qaa-la','fatha + ا : he said'],['يَقُولُ','ya-qoo-lu','damma + و : he says'],['قِيلَ','qee-la','kasra + ي : it was said']],
-   tip:'Fatha → ا &nbsp;·&nbsp; Damma → و &nbsp;·&nbsp; Kasra → ي'},
-  {t:'When it is NOT a madd',say:'Careful! If waw or yaa has a sukoon or a vowel, it is a normal letter. No stretch!',pose:'idea-point',
-   p:'If و or ي has a <b>sukoon</b> or its <b>own vowel</b>, it is a normal letter. We do not stretch it.',
-   ex:[['بَيْت','bayt','ي has a sukoon: no stretch'],['يَوْم','yawm','و has a sukoon: no stretch'],['وَلَد','wa-lad','و has a fatha: normal letter']]},
-  {t:'Count to two',say:'In the Quran we stretch a natural madd for exactly two counts. Not shorter, not longer. Tap and listen!',pose:'explain-wide',
-   p:'Tap each word and listen. Stretch the madd letter for <b>two counts</b>: not shorter, not longer.',
-   ex:[['كِتَاب','ki-taab','book'],['نُور','noor','light'],['فِيل','feel','elephant']],
-   tip:'Clap twice while you stretch the sound.'}
- ],
- qs:[
-  mc('Which letter makes a natural madd after a fatha?','','ا',['و','ي','ه'],'A fatha is stretched with alif (ا).'),
-  mc('Which letter makes a natural madd after a damma?','','و',['ا','ي','ن'],'A damma is stretched with waw (و).'),
-  mc('Which letter makes a natural madd after a kasra?','','ي',['ا','و','ب'],'A kasra is stretched with yaa (ي).'),
-  mc('How many counts do we hold a natural madd?','','2',['1','4','6'],'Natural madd is exactly two counts.'),
-  mc('Which word has a natural madd?','','كِتَاب',['جَمَل','قَلَم','كَلْب'],'In كِتَاب the ا comes after a fatha, so it is stretched.'),
-  mc('Which word has NO natural madd?','','بَيْت',['نُور','قِيلَ','قَالَ'],'In بَيْت the ي has a sukoon. It is a normal letter, so there is no stretch.'),
-  cls('Does the word have a natural madd?',['Has natural madd','No natural madd'],[['نُور',0],['شَجَر',1],['قِيلَ',0],['كَلْب',1]],'نُور and قِيلَ stretch with و and ي. The other two have no madd letter.'),
-  mc('Which letter is stretched in يَقُولُ ?','','و',['ي','ق','ل'],'It comes after the damma on the ق, so the و is stretched.'),
-  tf('In كِتَاب , the ا is stretched for two counts.','',true,'True! The alif after the fatha is a natural madd.'),
-  mc('To stretch the letter ي, which vowel must come before it?','','Kasra',['Fatha','Damma','Sukoon'],'Yaa is stretched after a kasra.')
- ]},
-/* 2 ---------------------------------------------------------- */
-{id:'l2',n:2,short:'ألف',ar:'الأَلِف الخَنْجَرِيّة والمَقْصُورَة',en:'Dagger alif & alif maqsura',pose:'pointer-book',rew:'frog-face',
- intro:'Some alifs hide! Learn to find the long aa in the Mushaf.',
- steps:[
-  {t:'The dagger alif',say:'Look closely! A tiny straight line above a letter is a hidden alif. We read it as a long aa.',
-   p:'In the Mushaf, some words write the long “aa” with a tiny straight line above the letter: '+'<span class="arh" style="font-size:1.7em">ـٰ</span>'+' . It is called the <b>dagger alif</b>. Read it as a natural madd: <b>two counts</b>.',
-   ex:[['هَٰذَا','haa-dhaa','this'],['ذَٰلِكَ','dhaa-li-ka','that'],['ٱلرَّحْمَٰنُ','ar-rah-maa-nu','the Most Merciful'],['لَٰكِنْ','laa-kin','but']]},
-  {t:'Alif maqsura ى',say:'At the end of some words you see a yaa with no dots. Do not say yaa! It is read as aa.',pose:'idea-point',
-   p:'At the end of some words you see <b>ى</b>. It looks like a yaa without dots, but it is read <b>aa</b>. The letter before it always has a <b>fatha</b>.',
-   ex:[['عَلَى','a-laa','on'],['إِلَى','i-laa','to'],['هُدَى','hu-daa','guidance'],['مُوسَى','moo-saa','Moses']],
-   tip:'In the Mushaf you may also see a tiny dagger alif above it: '+A('عَلَىٰ')+' . Same sound.'},
-  {t:'Tell ى and ي apart',say:'A real yaa has two dots below. It is read ee after a kasra. No dots means aa!',pose:'explain-side',
-   p:'A real yaa <b>ي</b> has <b>two dots below</b>, even at the end of a word. After a kasra it is read <b>ee</b>.',
-   ex:[['فِي','fee','in'],['ٱلَّذِي','al-la-dhee','who, which'],['رَبِّي','rab-bee','my Lord']],
-   tip:'No dots + fatha before = <b>aa</b>. Two dots + kasra before = <b>ee</b>.'},
-  {t:'All the same stretch',say:'Dagger alif and alif maqsura are both read like a natural madd. Two counts. Tap and listen!',pose:'explain-wide',
-   p:'Both are read like a natural madd. Stretch them for <b>two counts</b>.',
-   ex:[['هَٰذَا','haa-dhaa','dagger alif'],['عَلَى','a-laa','alif maqsura']]}
- ],
- qs:[
-  mc('What sound does the dagger alif ( ـٰ ) give?','','A long aa (2 counts)',['A short a','A sukoon','A doubled letter'],'The dagger alif is a hidden alif. It is stretched for two counts.'),
-  mc('Where is the dagger alif written?','','Above the letter',['Below the letter','Inside the letter','After the word'],'It is a tiny straight line above the letter.'),
-  mc('How do you read this word?','هَٰذَا','haa-dhaa',['ha-dha','hi-dhee','hoo-dha'],'The dagger alif stretches the ه : haa-dhaa.'),
-  mc('Which word ends with alif maqsura?','','عَلَى',['فِي','رَبِّي','ٱلَّذِي'],'عَلَى ends with ى (no dots), read aa.'),
-  mc('How do you read the last letter in this word?','إِلَى','aa',['ee','oo','a short a'],'Alif maqsura is read aa.'),
-  mc('Which vowel comes before alif maqsura?','','Fatha',['Kasra','Damma','Sukoon'],'Alif maqsura always follows a fatha.'),
-  cls('Is the last sound aa or ee?',['Read aa (ى)','Read ee (ي)'],[['عَلَى',0],['فِي',1],['هُدَى',0],['ٱلَّذِي',1]],'No dots after a fatha = aa. Two dots after a kasra = ee.'),
-  mc('How many counts do we stretch a dagger alif?','','2',['1','4','6'],'It is read like a natural madd: two counts.'),
-  tf('The yaa with two dots in فِي is read like alif maqsura.','',false,'False. It has two dots and comes after a kasra, so it is read ee.'),
-  mc('Which word has a dagger alif?','','ذَٰلِكَ',['كِتَاب','قَلَم','بَيْت'],'ذَٰلِكَ has the tiny alif above the ذ.')
- ]},
-/* 3 ---------------------------------------------------------- */
-{id:'l3',n:3,short:'همزة',ar:'هَمْزَة القَطْع وهَمْزَة الوَصْل',en:'Cutting & connecting hamza',pose:'idea-point',rew:'heart-gingham',
- intro:'Two kinds of alif at the start of a word. One stays, one disappears!',
- steps:[
-  {t:'Two kinds of alif',say:'An alif at the start of a word can be of two kinds. Qat means cutting. Wasl means connecting.',
-   p:'An alif at the start of a word can be of two kinds: <b>hamzat al-qat’</b> (cutting) and <b>hamzat al-wasl</b> (connecting).',
-   ex:[['أَنَا','a-naa','I (qat’)'],['إِنَّ','in-na','indeed (qat’)'],['ٱلْقَمَر','al-qa-mar','the moon (wasl)'],['ٱكْتُبْ','uk-tub','write! (wasl)']]},
-  {t:'Hamzat al-qat’: always read',say:'The cutting hamza has a little hamza sign above or below the alif. We always pronounce it.',pose:'pointer-book',
-   p:'It carries a <b>hamza</b> above (أ) or below (إ) the alif. You <b>always</b> pronounce it, at the start and in the middle of speech.',
-   ex:[['أَكَلَ','a-ka-la','he ate'],['إِلَى','i-laa','to']]},
-  {t:'Hamzat al-wasl: only at the start',say:'The connecting alif has no hamza. We read it only when we start. If we connect from another word, it disappears!',pose:'explain-side',
-   p:'It is a plain alif with no hamza. In the Mushaf it carries a tiny sign '+A('ٱ')+' . You read it only when you <b>start</b> with it. When you connect from the word before, it <b>disappears</b>.',
-   ex:[['ٱلْحَمْدُ','al-ham-du','starting: the alif is read'],['رَبِّ ٱلْعَٰلَمِينَ','rab-bi l-aa-la-meen','connecting: the alif is silent']],
-   tip:'Listen: <b>rab-bi l-aa-la-meen</b>. We say “bi” then jump straight to “l”.'},
-  {t:'How do I start a wasl?',say:'To start a wasl alif, look at the word. Al starts with a fatha. For verbs, check the third letter!',pose:'idea-point',
-   p:'<b>Al-</b> ('+A('ٱلْ')+'): start with a <b>fatha</b>. <b>Verbs</b>: count the alif as letter number 1 and look at the <b>3rd letter</b>. If it has a <b>damma</b>, start with a damma. Otherwise start with a <b>kasra</b>.',
-   ex:[['ٱلْقَمَر','al-qa-mar','fatha'],['ٱكْتُبْ','uk-tub','3rd letter ت has a damma'],['ٱهْدِنَا','ih-di-naa','3rd letter د has a kasra']],
-   tip:'ٱكْتُبْ: ا (1) ك (2) ت (3) → damma → “uk”. ٱهْدِنَا: ا (1) ه (2) د (3) → kasra → “ih”.'}
- ],
- qs:[
-  mc('Which hamza is ALWAYS pronounced?','','Hamzat al-qat’',['Hamzat al-wasl','Both of them','Neither'],'The cutting hamza is always read.'),
-  mc('Which alif is silent when you connect from the word before?','','Hamzat al-wasl',['Hamzat al-qat’','Both of them','Neither'],'The connecting alif disappears when you connect.'),
-  mc('Which word starts with hamzat al-qat’?','','أَنَا',['ٱلْقَمَر','ٱكْتُبْ','ٱهْدِنَا'],'أَنَا has a hamza sign on the alif.'),
-  mc('How do you start this word?','ٱلْقَمَر','al-qamar',['il-qamar','ul-qamar','qamar'],'Al- is started with a fatha.'),
-  mc('How do you start this word?','ٱكْتُبْ','uk-tub',['ik-tub','ak-tub','k-tub'],'The 3rd letter ت has a damma, so we start with a damma.'),
-  mc('How do you start this word?','ٱهْدِنَا','ih-di-naa',['uh-di-naa','ah-di-naa','h-di-naa'],'The 3rd letter د has a kasra, so we start with a kasra.'),
-  cls('Cutting alif or connecting alif?',['Qat’ (always read)','Wasl (read only at the start)'],[['أَكَلَ',0],['ٱلْقَمَر',1],['إِنَّ',0],['ٱهْدِنَا',1]],'The alif with a hamza sign is qat’. The plain alif is wasl.'),
-  mc('How do you recognise hamzat al-wasl in the Mushaf?','','A tiny sign on the alif ( ٱ )',['A hamza above the alif','A shadda above the alif','A sukoon above the alif'],'The wasl alif carries a tiny ٱ sign and has no hamza.'),
-  tf('In رَبِّ ٱلْعَٰلَمِينَ , the alif of ٱلْ is read.','',false,'False. We are connecting, so the wasl alif disappears: rab-bi l-aa-la-meen.'),
-  mc('Is the first alif of إِلَى a qat’ or a wasl?','','Qat’ (it has a hamza)',['Wasl (it has no hamza)','Both','Neither'],'It has a hamza below the alif, so it is always read.')
- ]},
-/* 4 ---------------------------------------------------------- */
-{id:'l4',n:4,short:'لام',ar:'اللَّام الشَّمْسِيَّة والقَمَرِيَّة',en:'Sun & moon lam',pose:'book-open',rew:'mushroom',
- intro:'Sometimes the lam in “al” is read. Sometimes it hides!',
- steps:[
-  {t:'Meet “ال”',say:'Many words start with al, which means the. Sometimes we read the lam. Sometimes we do not. It depends on the next letter!',
-   p:'Many words start with '+A('ٱلْ')+' (“the”). The lam is <b>read</b> in some words and <b>silent</b> in others. It depends on the <b>next letter</b>.',
-   ex:[['ٱلْقَمَر','al-qa-mar','the moon: lam is read'],['ٱلشَّمْس','ash-shams','the sun: lam is silent']]},
-  {t:'Moon letters: lam is read',say:'Fourteen moon letters. The lam is clear, with a sukoon. Al-qamar!',pose:'pointer-book',
-   p:'After a <b>moon letter</b> the lam has a sukoon and is <b>clearly read</b>.',
-   sets:[{l:'Moon letters (14)',a:'ا ب ج ح خ ع غ ف ق ك م و ه ي',c:'moon'}],
-   ex:[['ٱلْكِتَاب','al-ki-taab','the book'],['ٱلْبَيْت','al-bayt','the house'],['ٱلْحَمْد','al-ham-d','the praise']],
-   tip:'Memory phrase for the moon letters: <b>ابغ حجك وخف عقيمه</b>'},
-  {t:'Sun letters: lam is silent',say:'Fourteen sun letters. We do not read the lam. The next letter is doubled with a shadda!',pose:'explain-side',
-   p:'After a <b>sun letter</b> the lam is <b>silent</b>. The sun letter is <b>doubled</b> (it has a shadda).',
-   sets:[{l:'Sun letters (14)',a:'ت ث د ذ ر ز س ش ص ض ط ظ ل ن',c:'sun'}],
-   ex:[['ٱلنَّاس','an-naas','the people'],['ٱلرَّجُل','ar-ra-jul','the man'],['ٱلنُّور','an-noor','the light']]},
-  {t:'Read the clue',say:'The Mushaf helps you! Look at the lam and the next letter.',pose:'idea-point',
-   p:'Look at the lam and the next letter. A <b>sukoon</b> on the lam means a <b>moon</b> letter. A <b>shadda</b> on the next letter means a <b>sun</b> letter.',
-   ex:[['ٱلْقَمَر','al-qa-mar','lam + sukoon = moon'],['ٱلشَّمْس','ash-shams','shadda = sun']]}
- ],
- qs:[
-  mc('In ٱلْقَمَر the lam is...','','Read clearly',['Silent','Doubled','Stretched'],'ق is a moon letter, so the lam is read: al-qa-mar.'),
-  mc('How do you read this word?','ٱلشَّمْس','ash-shams',['al-shams','as-shams','a-shams'],'ش is a sun letter. The lam is silent and the ش is doubled.'),
-  mc('Which letter is a sun letter?','','ن',['ب','ك','م'],'ن is one of the sun letters.'),
-  mc('Which letter is a moon letter?','','ع',['ر','ت','س'],'ع is one of the moon letters.'),
-  mc('How many sun letters are there?','','14',['7','10','28'],'There are 14 sun letters and 14 moon letters.'),
-  cls('Is the lam read or silent?',['Moon: lam is read','Sun: lam is silent'],[['ٱلْكِتَاب',0],['ٱلنَّاس',1],['ٱلْبَيْت',0],['ٱلرَّجُل',1]],'ك and ب are moon letters. ن and ر are sun letters.'),
-  mc('In the Mushaf, what shows you a sun letter?','','The next letter has a shadda',['The lam has a sukoon','The word ends with tanween','The word has a madd'],'The shadda tells you the sun letter is doubled.'),
-  mc('How do you read this word?','ٱلْحَمْدُ','al-ham-du',['ah-ham-du','a-ham-du','ham-du'],'ح is a moon letter, so the lam is read.'),
-  mc('How do you read this word?','ٱلرَّحْمَٰن','ar-rah-maan',['al-rah-maan','a-rah-maan','ral-maan'],'ر is a sun letter, so the lam is silent and the ر is doubled.'),
-  tf('In ٱلنُّور , the lam is silent.','',true,'True! ن is a sun letter: an-noor.')
- ]},
-/* 5 ---------------------------------------------------------- */
-{id:'l5',n:5,short:'غنة',ar:'النُّون والمِيم المُشَدَّدَتان',en:'Noon & meem with shadda',pose:'explain-wide',rew:'boba-drink',
- intro:'A little hum through the nose: that is the ghunna!',
- steps:[
-  {t:'Noon and meem with shadda',say:'When noon or meem has a shadda, we add a nasal sound. It is called ghunna!',
-   p:'When <b>ن</b> or <b>م</b> has a <b>shadda</b>, we add a nasal sound called <b>ghunna</b>. The sound comes through the <b>nose</b> and lasts <b>two counts</b>.',
-   ex:[['إِنَّ','in-na','indeed'],['ثُمَّ','thum-ma','then']]},
-  {t:'How to do it',say:'Say the doubled letter and hum through your nose for two counts. Try it with me!',pose:'tea-calm',
-   p:'Say the doubled letter and hum through your <b>nose</b> for <b>two counts</b>. For م, close your lips. Gently touch your nose: you can feel it buzz.',
-   ex:[['ٱلنَّاس','an-naas','the people'],['ٱلْجَنَّة','al-jan-na','the garden'],['عَمَّ','am-ma','about what']],
-   tip:'Not too short, not too long: <b>two counts</b>.'},
-  {t:'Only ن and م',say:'Other letters with a shadda do not get a ghunna. Only noon and meem!',pose:'pointer-book',
-   p:'Other letters with a shadda are doubled, but they do <b>not</b> get a ghunna.',
-   ex:[['رَبِّ','rab-bi','no ghunna: the shadda is on ب'],['ٱللَّه','al-laah','no ghunna: the shadda is on ل'],['إِنَّ','in-na','ghunna: the shadda is on ن']]}
- ],
- qs:[
-  mc('Which letters get a ghunna when they have a shadda?','','ن and م',['ب and ت','ل and ر','ك and ق'],'Only noon and meem with a shadda get a ghunna.'),
-  mc('How many counts is the ghunna?','','2',['1','4','6'],'Ghunna lasts two counts.'),
-  mc('Where does the ghunna sound come from?','','The nose',['The throat','The lips only','The tongue tip'],'Ghunna is a nasal sound.'),
-  mc('Which word has a ghunna?','','إِنَّ',['رَبِّ','ٱلشَّمْس','ٱللَّه'],'In إِنَّ the shadda is on ن. In the others it is on ب, ش or ل.'),
-  mc('Which letter carries the ghunna in this word?','ثُمَّ','م',['ث','Both','None'],'The shadda is on the م.'),
-  cls('Ghunna or no ghunna?',['Ghunna','No ghunna'],[['ٱلنَّاس',0],['رَبِّ',1],['ثُمَّ',0],['ٱللَّه',1]],'ن and م with a shadda get a ghunna. ب and ل do not.'),
-  mc('Which letter carries the ghunna in this word?','ٱلْجَنَّة','ن',['ج','ل','ة'],'The shadda is on the ن.'),
-  tf('The ghunna is stretched for six counts.','',false,'False. Ghunna is two counts.'),
-  tf('In إِنَّ , the noon is doubled and has a ghunna.','',true,'True! Doubled ن = ghunna for two counts.'),
-  mc('Which word does NOT need a ghunna?','','رَبَّ',['أُمَّ','عَمَّ','إِنَّ'],'In رَبَّ the shadda is on ب, so there is no ghunna.')
- ]},
-/* 6 ---------------------------------------------------------- */
-{id:'l6',n:6,short:'قلقلة',ar:'القَلْقَلَة',en:'Qalqala (the echo)',pose:'tea-calm',rew:'succulent-pot',
- intro:'Five letters can bounce. Let us find them!',
- steps:[
-  {t:'What is qalqala?',say:'Qalqala means echo or bounce. Five letters bounce when they have a sukoon!',
-   p:'Qalqala means <b>echo</b> or <b>bounce</b>. Five letters bounce when they carry a <b>sukoon</b>.',
-   sets:[{l:'Qalqala letters (5)',a:'ق ط ب ج د',c:'qal'}],
-   tip:'Memory phrase: <b>قطب جد</b>'},
-  {t:'In the middle of a word',say:'When one of the five letters has a sukoon in the middle of a word, we give it a small bounce.',pose:'pointer-book',
-   p:'When a qalqala letter has a <b>sukoon</b> in the middle of a word, give it a small bounce.',
-   ex:[['يَدْخُلُ','yad-khu-lu','the د bounces'],['يَقْطَعُ','yaq-ta-u','the ق bounces'],['يَجْعَلُ','yaj-a-lu','the ج bounces']]},
-  {t:'When you stop',say:'When you stop on one of these letters, the bounce is bigger. It is still just an echo, not a new vowel!',pose:'explain-side',
-   p:'When you <b>stop</b> on a qalqala letter, it gets a sukoon and the bounce is <b>stronger</b>.',
-   ex:[['ٱلْفَلَقْ','al-fa-laq','stopping on ق'],['أَحَدْ','a-had','stopping on د']],
-   tip:'It is a light echo, not a vowel. Do not say “ka” or “ku”.'}
- ],
- qs:[
-  mc('Which are the five qalqala letters?','','ق ط ب ج د',['ب ت ث ج ح','س ش ص ض ط','م ن ل ر و'],'Remember: قطب جد.'),
-  mc('Qalqala happens when the letter has...','','A sukoon',['A fatha','A kasra','A damma'],'The qalqala letter must have a sukoon.'),
-  mc('Which word has a qalqala?','','يَدْخُلُ',['كَتَبَ','جَمَل','قَمَر'],'In يَدْخُلُ the د has a sukoon. In the other words the qalqala letters have vowels.'),
-  mc('Which letter bounces when you stop on this word?','ٱلْفَلَقْ','ق',['ف','ل','ا'],'ق is the last letter, and it is a qalqala letter.'),
-  mc('What is qalqala?','','A light bounce or echo',['A nasal sound','A long stretch','A silent letter'],'Qalqala means echo.'),
-  cls('Qalqala or no qalqala?',['Qalqala','No qalqala'],[['يَقْطَعُ',0],['قَمَر',1],['أَحَدْ',0],['بَيْت',1]],'ق and د have a sukoon in the first two. In the others the qalqala letters have vowels.'),
-  mc('How many qalqala letters are there?','','5',['3','7','28'],'There are five: ق ط ب ج د.'),
-  mc('Which letter is NOT a qalqala letter?','','س',['ق','ج','د'],'س is not one of the five.'),
-  tf('When you stop on a qalqala letter, the bounce is stronger.','',true,'True! The echo is bigger when you stop.'),
-  tf('To make the bounce, add a short vowel such as “a”.','',false,'False. Qalqala is just a light echo, never a new vowel.')
- ]},
-/* 7 ---------------------------------------------------------- */
-{id:'l7',n:7,short:'تفخيم',ar:'التَّفْخِيم والتَّرْقِيق',en:'Heavy & light sounds',pose:'explain-side',rew:'flowers-trio',
- intro:'Some letters are full and deep. Others are light. And two letters change!',
- steps:[
-  {t:'Heavy and light letters',say:'Some letters are heavy: full and deep. Seven letters are always heavy!',
-   p:'Some letters are said <b>heavy</b> (full and deep: the back of the tongue rises). Seven letters are <b>always heavy</b>. All the other letters are light.',
-   sets:[{l:'Heavy letters (7)',a:'خ ص ض غ ط ق ظ',c:'heavy'}],
-   tip:'Memory phrase: <b>خُصَّ ضَغْطٍ قِظْ</b>'},
-  {t:'Hear the difference',say:'Compare! Light on the left, heavy on the right. Tap and listen.',pose:'pointer-book',
-   p:'Tap each word and listen for the difference between the light and the heavy letter.',
-   ex:[['تِين','teen (light)','fig'],['طِين','Teen (heavy)','mud'],['كَلْب','kalb (light)','dog'],['قَلْب','qalb (heavy)','heart']]},
-  {t:'The letter ر',say:'The raa changes. Heavy with fatha or damma. Light with kasra. With a sukoon, look at the letter before it!',pose:'idea-point',
-   p:'The <b>ر</b> is <b>heavy</b> with a fatha or damma, and <b>light</b> with a kasra. With a <b>sukoon</b>, look at the letter before it: after fatha or damma it is heavy, after a kasra it is light.',
-   ex:[['رَبَّنَا','rab-ba-naa','heavy: fatha'],['رِزْق','riz-q','light: kasra'],['قُرْآن','qur-aan','heavy: sukoon after damma'],['فِرْعَوْن','fir-awn','light: sukoon after kasra']],
-   tip:'There are a few extra exceptions. Your teacher will add them later.'},
-  {t:'The lam of Allah',say:'The lam in Allah is heavy after fatha or damma, and light after kasra. Every other lam is light.',pose:'tea-calm',
-   p:'In the name '+A('ٱللَّه')+' the lam is <b>heavy</b> after a fatha or damma, and <b>light</b> after a kasra. All other lams are light.',
-   ex:[['قَالَ ٱللَّهُ','qaa-la llaa-hu','heavy: after fatha'],['بِسْمِ ٱللَّهِ','bis-mi llaa-hi','light: after kasra'],['لِلَّهِ','lil-laa-hi','light: after kasra']]}
- ],
- qs:[
-  mc('How many letters are always heavy?','','7',['3','5','10'],'Seven letters: خ ص ض غ ط ق ظ.'),
-  mc('Which letter is always heavy?','','ص',['س','ب','ت'],'ص is one of the seven heavy letters.'),
-  mc('Which letter is NOT heavy?','','ك',['ط','ق','غ'],'ك is light. Compare كَلْب (light) with قَلْب (heavy).'),
-  mc('How is the ر read with a fatha?','رَ','Heavy',['Light','Silent','Doubled'],'ر with a fatha or damma is heavy.'),
-  mc('How is the ر read with a kasra?','رِ','Light',['Heavy','Silent','Doubled'],'ر with a kasra is light.'),
-  cls('Heavy letter or light letter?',['Heavy','Light'],[['ظ',0],['ت',1],['خ',0],['د',1]],'ظ and خ are heavy letters. ت and د are light.'),
-  mc('How is the lam of Allah read here?','بِسْمِ ٱللَّهِ','Light',['Heavy','Silent','Doubled'],'It comes after a kasra, so the lam is light.'),
-  mc('How is the lam of Allah read here?','قَالَ ٱللَّهُ','Heavy',['Light','Silent','Stretched'],'It comes after a fatha, so the lam is heavy.'),
-  mc('How is the ر read in this word?','فِرْعَوْن','Light',['Heavy','Silent','Stretched'],'The ر has a sukoon and comes after a kasra, so it is light.'),
-  tf('The ر in قُرْآن is heavy.','',true,'True! The ر has a sukoon after a damma, so it is heavy.')
- ]},
-/* 8 ---------------------------------------------------------- */
-{id:'l8',n:8,short:'وقف',ar:'الوَقْف: التَّاء المَرْبُوطَة وتَنْوِين الفَتْح',en:'Stopping on taa marbuta & tanween fatha',pose:'pointer-book',rew:'cherries',
- intro:'How to stop at the end of a word. A few letters change!',
- steps:[
-  {t:'What is waqf?',say:'Waqf means stopping. When we stop at the end of a word, the last letter gets a sukoon.',
-   p:'<b>Waqf</b> means <b>stopping</b>. The easy rule: when you stop, the last letter takes a <b>sukoon</b>. Drop its short vowel.',
-   ex:[['ٱلْحَمْدُ','al-ham-du','continue reading'],['ٱلْحَمْدْ','al-hamd','stopping']]},
-  {t:'Taa marbuta ة',say:'The round taa has two dots above. When we stop on it, it becomes haa!',pose:'idea-point',
-   p:'When you <b>stop</b> on <b>ة</b>, read it as <b>ه</b>. When you <b>continue</b>, read it as <b>ت</b>.',
-   ex:[['رَحْمَةٌ','rah-ma-tun','continue: ة is read ت'],['رَحْمَهْ','rah-mah','stopping: ة is read ه'],['ٱلْجَنَّةُ','al-jan-na-tu','continue: ت'],['ٱلْجَنَّهْ','al-jan-nah','stopping: ه']]},
-  {t:'Tanween fatha ـً',say:'When we stop on a tanween fatha, it becomes an alif. We stretch it for two counts!',pose:'explain-side',
-   p:'When you <b>stop</b> on a tanween fatha, it becomes an <b>alif</b>, stretched for <b>two counts</b>.',
-   ex:[['كِتَابًا','ki-taa-baa','a book'],['عَلِيمًا','a-lee-maa','all-knowing'],['رَحِيمًا','ra-hee-maa','merciful']]},
-  {t:'Exceptions and extras',say:'Two extras. A tanween fatha on a taa marbuta says haa, not alif. And damma and kasra tanween just become sukoon.',pose:'tea-calm',
-   p:'If the tanween fatha is on <b>ة</b>, you say <b>ه</b>, not alif. Tanween <b>damma</b> and <b>kasra</b> simply become a sukoon. The long <b>ت</b> (as in بَيْت) never changes.',
-   ex:[['رَحْمَةً','rah-mah','stopping: ه, not alif'],['كِتَابٌ','ki-taab','stopping: sukoon'],['بَيْت','bayt','the ت stays ت']]}
- ],
- qs:[
-  mc('When you stop on ة, you read it as...','','ه',['ت','ا','ن'],'Taa marbuta becomes ه when you stop.'),
-  mc('How do you stop on this word?','ٱلْجَنَّةُ','al-jan-nah',['al-jan-nat','al-jan-na-tu','al-jan-naa'],'ة becomes ه: al-jan-nah.'),
-  mc('When you continue (not stop), ة is read as...','','ت',['ه','ا','Nothing'],'When you continue, the round taa is a ت.'),
-  mc('When you stop on a tanween fatha, it becomes...','','An alif (aa)',['A noon','A yaa','A waw'],'Tanween fatha becomes alif, stretched two counts.'),
-  mc('How do you stop on this word?','كِتَابًا','ki-taa-baa',['ki-taa-ban','ki-taab','ki-taa-bi'],'The tanween fatha becomes an alif: ki-taa-baa.'),
-  mc('How do you stop on this word?','رَحْمَةً','rah-mah',['rah-ma-tan','rah-maa','rah-ma-taa'],'Exception! A tanween fatha on ة becomes ه, not alif.'),
-  cls('What happens when you stop?',['ة becomes ه','Tanween fatha becomes ا','Just a sukoon'],[['ٱلْجَنَّةُ',0],['عَلِيمًا',1],['ٱلْحَمْدُ',2],['رَحِيمًا',1]],'ة → ه. Tanween fatha → alif. A plain damma just becomes a sukoon.'),
-  mc('How do you stop on this word?','ٱلْحَمْدُ','al-hamd',['al-ham-du','al-ham-daa','al-ham-dah'],'The damma becomes a sukoon.'),
-  tf('When you stop on بَيْت , you read the ت as ه.','',false,'False. The long ت never changes. Only ة becomes ه.'),
-  mc('Which word has a last letter that becomes ه when you stop?','','رَحْمَة',['بَيْت','كِتَاب','نُور'],'Only the round ة becomes ه.')
- ]}
-];
-
-</script>
 <script>
 (function(){
 'use strict';
-var $=function(s,r){return (r||document).querySelector(s)};
-function R(a){return a[Math.floor(Math.random()*a.length)]}
-function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-function store(k,v){try{if(v===undefined)return localStorage.getItem('brr_'+k);localStorage.setItem('brr_'+k,v)}catch(e){return null}}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var AR_RUN=/[؀-ۿ]+(?:\s[؀-ۿ]+)*/g;
-function fmt(s){return esc(s).replace(AR_RUN,function(m){return '<span class="arh">'+m+'</span>'})}
-var hasAr=function(s){return /[؀-ۿ]/.test(s)};
-var onlyAr=function(s){return hasAr(s)&&!/[A-Za-z]/.test(s)};
-var DONE={};try{DONE=JSON.parse(store('done')||'{}')||{}}catch(e){DONE={}}
-function saveDone(){store('done',JSON.stringify(DONE))}
-function byId(id){for(var i=0;i<LESSONS.length;i++)if(LESSONS[i].id===id)return LESSONS[i];return null}
-function doneCount(){var n=0;LESSONS.forEach(function(L){if(DONE[L.id]!==undefined)n++});return n}
-
-/* ---------- sound effects (no music) ---------- */
-var AC=null;
-function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}}
-function tone(f,t0,dur,type,vol){if(!YS.get().sfx)return;var a=ac();if(!a)return;var o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type||'sine';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||0.15,t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+0.03)}
-var SFX={
- tap:function(){tone(620,0,.06,'triangle',.08)},
- ok:function(){tone(784,0,.12,'sine',.15);tone(1175,.09,.22,'sine',.15)},
- no:function(){tone(240,0,.16,'sine',.15);tone(170,.1,.24,'sine',.13)},
- pop:function(){tone(900,0,.05,'triangle',.1);tone(1300,.04,.05,'triangle',.08)},
- star:function(){[1047,1319,1568].forEach(function(f,i){tone(f,i*.06,.13,'triangle',.09)})},
- win:function(){[523,659,784,1047,1319,1568].forEach(function(f,i){tone(f,i*.08,.2,'triangle',.1)})}
-};
-
-/* ---------- toast ---------- */
-function toast(t){var e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},3200)}
-/* ---------- Yasmina talk ---------- */
-var tT=null;
-function setPose(p){var img=$('#pose');if(img&&img.dataset.p!==p){img.dataset.p=p;img.src='img/y-'+p+'.webp'}}
-function talk(text,pose,title){
-  var b=$('#bubbleText');if(!b)return;
-  if(pose)setPose(pose);
-  if(title!==undefined&&$('#bTitle'))$('#bTitle').textContent=title;
-  clearInterval(tT);var img=$('#pose');
-  if(YS.rm()||!YS.get().typing){b.innerHTML=fmt(text);if(img)img.classList.remove('talking');return}
-  var i=0;if(img)img.classList.add('talking');b.textContent='';
-  tT=setInterval(function(){i+=2;b.textContent=text.slice(0,i);if(i>=text.length){clearInterval(tT);b.innerHTML=fmt(text);var im=$('#pose');if(im)im.classList.remove('talking')}},20);
-}
-var GOOD=['Yes! Well done!','Perfect!','You got it!','Beautiful!','Exactly right!','Wonderful, keep going!'];
-var BAD=['Almost! Here is the secret.','Good try! Let us learn it.','No problem, mistakes help us learn.'];
-
-/* ---------- confetti of stickers ---------- */
-function burst(n){
-  if(YS.rm())return;
-  var files=['s-sparkle','s-daisy-green','s-butterfly','s-clover','s-heart-solid','s-smiley','s-star-solid'];
-  for(var i=0;i<(n||12);i++){
-    var im=document.createElement('img');im.src='img/'+R(files)+'.webp';im.alt='';im.className='burst';
-    im.style.left=(30+Math.random()*40)+'vw';im.style.top=(45+Math.random()*20)+'vh';
-    im.style.setProperty('--dx',(Math.random()*240-120)+'px');im.style.setProperty('--r',(Math.random()*160-80)+'deg');
-    document.body.appendChild(im);setTimeout(function(e){e.remove()},1000,im);
-  }
-}
-function reward(img,title,text,cb){
-  var r=$('#reward');
-  r.innerHTML='<div class="card"><img src="img/s-'+img+'.webp" alt=""><b>'+esc(title)+'</b><span>'+esc(text)+'</span><button class="btn" type="button" id="rwOk">Continue</button></div>';
-  r.hidden=false;SFX.win();burst(16);
-  $('#rwOk').onclick=function(){r.hidden=true;if(cb)cb()};$('#rwOk').focus();
-}
-
-/* ---------- state ---------- */
-var S={L:null,ph:'home',i:0,q:0,sc:0,qs:[],ans:false,mist:0,done:0};
-var app=$('#app'),bot=$('#bot'),act=$('#act'),back=$('#back'),binfo=$('#binfo');
-
-function buildChips(cur){
-  var h='<a href="#home"'+(cur==='home'?' aria-current="page"':'')+'>All rules</a>';
-  LESSONS.forEach(function(L){h+='<a href="#'+L.id+'"'+(cur===L.id?' aria-current="page"':'')+(DONE[L.id]!==undefined?' class="done"':'')+'><span class="a">'+L.short+'</span>'+L.n+'</a>'});
-  var c=$('#chips');c.innerHTML=h;var cu=c.querySelector('[aria-current]');if(cu&&cu.scrollIntoView)try{cu.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
-}
-function shell(L,pose){
-  app.innerHTML='<section class="lesson"><aside class="teacher"><img id="pose" data-p="'+pose+'" src="img/y-'+pose+'.webp" alt="Yasmina"><span class="tag">Yasmina</span></aside>'
-   +'<div class="talk"><div class="bubble" aria-live="polite"><h2 id="bTitle"></h2><p id="bubbleText"></p></div><div class="stage" id="stage"></div></div></section>';
-}
-function stageSet(html){var st=$('#stage');st.innerHTML=html;st.style.animation='none';void st.offsetWidth;st.style.animation=''}
-function stars(n){var h='';for(var i=0;i<3;i++)h+='<img class="'+(i<n?'':'off')+'" src="img/s-star-solid.webp" alt="">';return h}
-function footer(show,info,backShow,actText,actOn){
-  bot.hidden=!show;if(!show)return;
-  binfo.textContent=info||'';back.hidden=!backShow;
-  act.hidden=!actText;if(actText){act.textContent=actText}
-  act.onclick=actOn||null;
-}
-
-/* ---------- home ---------- */
-function renderHome(){
-  S.ph='home';S.L=null;buildChips('home');
-  shell(null,'wave');
-  var n=doneCount(),first=!store('seen');
-  var h='<div class="meter2" aria-label="Progress"><i style="width:'+(n/LESSONS.length*100)+'%"></i></div><div class="cards">';
-  LESSONS.forEach(function(L){
-    var s=DONE[L.id];
-    h+='<a class="lcard" href="#'+L.id+'"><span class="no">'+L.n+'</span><span class="a arh">'+L.ar+'</span><b>'+esc(L.en)+'</b><span class="st">'+stars(s||0)+'</span></a>';
-  });
-  h+='</div>';
-  stageSet('<img class="deco tr" src="img/s-butterfly.webp" alt=""><p class="sub" style="text-align:center;margin:0 0 10px">'+n+' of '+LESSONS.length+' lessons finished</p>'+h);
-  footer(false);
-  talk(first?'Hello, I am Yasmina! These are the basic reading rules you need to read the Mushaf. Each lesson has a short explanation and ten questions. Start with lesson 1!'
-    :(n===LESSONS.length?'You finished every lesson! You are ready to read with confidence. Come back any time to practise.':'Welcome back! Pick up where you stopped, or practise an old lesson again.'),
-    'wave','Basic Reading Rules');
-  store('seen','1');
-}
-
-/* ---------- learn ---------- */
-function openLesson(L,ph){
-  S.L=L;buildChips(L.id);
-  shell(L,L.pose);
-  if(ph==='quiz'){startQuiz();return}
-  S.ph='learn';S.i=0;renderStep();
-}
-function exHTML(e){
-  return '<div class="ex"><span class="w">'+esc(e[0])+'</span><span class="r">'+esc(e[1])+'</span><span class="m">'+esc(e[2])+'</span></div>';
-}
-function renderStep(){
-  var L=S.L,st=L.steps[S.i],h='<div class="step"><h3>'+esc(st.t)+'</h3><p>'+st.p+'</p>';
-  if(st.sets)st.sets.forEach(function(s){h+='<div class="srow '+s.c+'"><b>'+esc(s.l)+'</b><div class="lets">'+s.a.split(' ').map(function(c){return '<span>'+c+'</span>'}).join('')+'</div></div>'});
-  if(st.ex)h+='<div class="exs">'+st.ex.map(exHTML).join('')+'</div>';
-  if(st.tip)h+='<div class="tipbox">💡 '+st.tip+'</div>';
-  h+='</div>';
-  stageSet('<img class="deco tr" src="img/s-sparkle.webp" alt="">'+h);
-  talk(st.say,st.pose||L.pose,'Lesson '+L.n+': '+L.en);
-  var last=S.i===L.steps.length-1;
-  footer(true,'Step '+(S.i+1)+' of '+L.steps.length,S.i>0,last?'Start the quiz':'Next',function(){SFX.tap();if(last)startQuiz();else{S.i++;renderStep();window.scrollTo(0,0)}});
-  back.onclick=function(){SFX.tap();S.i--;renderStep();window.scrollTo(0,0)};
-}
-
-/* ---------- quiz ---------- */
-function startQuiz(){
-  S.ph='quiz';S.q=0;S.sc=0;S.qs=S.L.qs;
-  renderQ();
-}
-function hud(){
-  return '<div class="hud"><span class="ex">Question '+(S.q+1)+' / '+S.qs.length+'</span><div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="'+S.qs.length+'" aria-valuenow="'+S.q+'"><i style="width:'+(S.q/S.qs.length*100)+'%"></i></div><span class="chipx"><img src="img/s-star-solid.webp" alt="">'+S.sc+'</span></div>';
-}
-function renderQ(){
-  var q=S.qs[S.q];S.ans=false;S.mist=0;S.done=0;
-  var h=hud()+'<p class="task">'+fmt(q.q)+'</p>';
-  if(q.ar)h+='<div class="center"><p class="big arh">'+esc(q.ar)+'</p></div>';
-  if(q.t==='cls'){
-    q.it.forEach(function(it,ix){
-      h+='<div class="crow" data-ix="'+ix+'"><span class="w">'+esc(it[0])+'</span><span class="bs">'+q.b.map(function(b,bi){return '<button type="button" class="bk" data-ix="'+ix+'" data-b="'+bi+'">'+esc(b)+'</button>'}).join('')+'</span></div>';
-    });
-  }else{
-    var o=q.t==='tf'?[{s:'True',ok:q.v},{s:'False',ok:!q.v}]:shuf([{s:q.ok,ok:true}].concat(q.bad.map(function(x){return {s:x,ok:false}})));
-    h+='<div class="opts">'+o.map(function(x){return '<button type="button" class="opt'+(onlyAr(x.s)?' g':'')+'" data-ok="'+(x.ok?1:0)+'">'+(hasAr(x.s)?(onlyAr(x.s)?esc(x.s):fmt(x.s)):esc(x.s))+'</button>'}).join('')+'</div>';
-  }
-  stageSet('<img class="deco bl" src="img/s-clover.webp" alt="">'+h);
-  talk(q.t==='cls'?'Tap the right group for each word. Take your time!':R(['Think about the rule, then tap your answer.','You can do this! Look carefully.','Read the question, then choose.','Take a breath. What did we learn?']),S.L.pose,'Lesson '+S.L.n+': '+S.L.en);
-  footer(true,'Question '+(S.q+1)+' of '+S.qs.length,false,null);
-}
-function endQ(good){
-  S.ans=true;var q=S.qs[S.q],last=S.q===S.qs.length-1;
-  if(good){S.sc++;SFX.ok()}else SFX.no();
-  var chip=$('.hud .chipx');if(chip)chip.lastChild.nodeValue=S.sc;
-  talk((good?R(GOOD):R(BAD))+' '+q.e,good?'cheer':'explain-side');
-  footer(true,'Question '+(S.q+1)+' of '+S.qs.length,false,last?'See my stars':'Next question',function(){SFX.tap();if(last)renderSum();else{S.q++;renderQ();window.scrollTo(0,0)}});
-}
-app.addEventListener('click',function(e){
-  var t=e.target.closest('button');if(!t||!app.contains(t))return;
-  if(S.ph!=='quiz')return;
-  var q=S.qs[S.q];
-  if(t.classList.contains('opt')){
-    if(S.ans)return;
-    var good=t.getAttribute('data-ok')==='1';
-    document.querySelectorAll('.opt').forEach(function(b){b.disabled=true;if(b.getAttribute('data-ok')==='1')b.classList.add('right')});
-    if(!good)t.classList.add('wrong');
-    endQ(good);
-  }else if(t.classList.contains('bk')){
-    if(S.ans)return;
-    var ix=+t.getAttribute('data-ix'),bi=+t.getAttribute('data-b'),row=t.closest('.crow');
-    if(q.it[ix][1]===bi){
-      t.classList.add('right');row.classList.add('ok');row.querySelectorAll('.bk').forEach(function(b){b.disabled=true});
-      SFX.pop();S.done++;
-      if(S.done===q.it.length)endQ(S.mist===0);
-    }else{
-      S.mist++;t.classList.add('wrong');t.disabled=true;SFX.no();
-      talk('Not that one. Think again!',null);
-    }
-  }
-});
-
-/* ---------- summary ---------- */
-function renderSum(){
-  var L=S.L,sc=S.sc,n=S.qs.length,s=sc>=9?3:sc>=7?2:sc>=5?1:0,pass=s>0;
-  S.ph='sum';
-  var prev=DONE[L.id],firstTime=pass&&prev===undefined;
-  if(pass&&(prev===undefined||s>prev)){DONE[L.id]=s;saveDone()}
-  buildChips(L.id);
-  var next=null;for(var i=0;i<LESSONS.length;i++)if(LESSONS[i].id===L.id)next=LESSONS[i+1]||null;
-  stageSet('<div class="sum"><div class="stars">'+stars(s)+'</div><b style="font-size:1.4rem">'+sc+' / '+n+'</b><p class="sub">'+(pass?'Lesson '+L.n+' complete!':'You need at least 5 correct answers to finish the lesson.')+'</p>'
-    +'<div class="acts"><button class="btn ghost" type="button" id="sRetry">Try again</button><button class="btn ghost" type="button" id="sReview">Review the lesson</button>'
-    +(pass&&next?'<a class="btn" href="#'+next.id+'">Next lesson ›</a>':'')+'<a class="btn ghost" href="#home">All lessons</a></div></div>');
-  $('#sRetry').onclick=function(){SFX.tap();startQuiz()};
-  $('#sReview').onclick=function(){SFX.tap();S.ph='learn';S.i=0;renderStep()};
-  footer(false);
-  talk(s===3?'Wow! Almost perfect! You really understand this rule.':s===2?'Very good! A little more practice and you will be perfect.':s===1?'Good effort! Review the lesson and try again for more stars.':'That is okay! Read the lesson once more and try again. I believe in you!',s>=2?'clap':s===1?'thumbs-wink':'tea-calm');
-  if(pass){SFX.star();burst(s*4+4)}
-  var champ=doneCount()===LESSONS.length&&!store('champ');
-  if(firstTime){reward(L.rew,'New sticker!','You finished lesson '+L.n+': '+L.en+'.',function(){
-    if(champ){store('champ','1');reward('badge-good-days-ahead','Champion!','You finished all the basic reading rules. Well done!')}
-  })}
-}
-
-/* ---------- settings (only on the stand-alone page; the hub has its own Settings page) ---------- */
-function wireSettings(){
-  if(!$('#thSel'))return;
-  var s=YS.get(),map={thSel:'theme',afSel:'arfont',asSel:'arsize'};
-  Object.keys(map).forEach(function(id){var el=$('#'+id);el.value=s[map[id]];el.onchange=function(){YS.set(map[id],el.value)}});
-  function tg(id,key,on,off){var b=$('#'+id);function paint(){b.textContent=(YS.get()[key]?on:off);b.setAttribute('aria-pressed',String(!!YS.get()[key]))}paint();b.onclick=function(){YS.set(key,!YS.get()[key]);paint();if(key==='sfx')SFX.pop()}}
-  tg('sfxBtn','sfx','Sounds: on','Sounds: off');tg('typBtn','typing','Typing effect: on','Typing effect: off');
-}
-
-/* ---------- router ---------- */
-function route(){
-  var h=(location.hash||'#home').slice(1),L=byId(h);
-  if(L)openLesson(L,'learn');else renderHome();
-  window.scrollTo(0,0);
-}
-window.addEventListener('hashchange',route);
-wireSettings();route();
+YS.mount('home');
+function J(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}}
+function count(o){var n=0;for(var k in o)if(o[k])n++;return n}
+var rulesN=count(J('brr_done',{})),learnN=count(J('yas_done',{})),pracN=count(J('yasA_earn',{})),shp=J('ls-progress',{}),shpN=0;for(var k in shp)shpN+=+shp[k]||0;
+var C=[
+ ['learn','learn.html','Lessons','Learn the letters and every mark, step by step with me.',learnN,10,learnN+' of 10 lessons finished'],
+ ['shapes','shapes.html','Letter Shapes','See how a letter changes at the start, middle and end of a word.',shpN,9,shpN+' of 9 stars'],
+ ['rules','rules.html','Reading Rules','Eight rules you need before reading the Mushaf, with ten questions each.',rulesN,8,rulesN+' of 8 rules finished'],
+ ['practice','practice.html','Practice','Fifteen activities for each mark. Win stars and stickers.',pracN,7,pracN+' of 7 sets finished'],
+ ['settings','settings.html','Settings','Choose your voice, fonts, theme and sounds.',0,0,'']
+];
+document.getElementById('cards').innerHTML=C.map(function(c){
+  var small=c[0]==='settings';
+  return '<a class="hcard'+(small?' small':'')+'" href="'+c[1]+'"><span class="ic">'+YS.icon(c[0])+'</span><b>'+c[2]+'</b><span class="d">'+c[3]+'</span>'+(small?'':'<span><span class="m"><i style="width:'+Math.round(c[4]/c[5]*100)+'%"></i></span><span class="p">'+c[6]+'</span></span>')+'</a>';
+}).join('');
+var first=!localStorage.getItem('yas_hub_seen');try{localStorage.setItem('yas_hub_seen','1')}catch(e){}
+var text=first?'Welcome to our Arabic classroom! We will learn together, one small step at a time. Start with the lessons, then practise what you learned. I am right here with you.':(learnN||pracN||shpN||rulesN?'Welcome back! Ready to keep going? Pick where to continue.':'Welcome back! What shall we do today?');
+var b=document.getElementById('bubbleText'),img=document.getElementById('pose');
+if(YS.rm()||!YS.get().typing){b.textContent=text}else{var i=0;img.classList.add('talking');var t=setInterval(function(){i+=2;b.textContent=text.slice(0,i);if(i>=text.length){clearInterval(t);img.classList.remove('talking')}},22)}
 })();
 
 </script>

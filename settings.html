@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Settings | Teacher Yasmina</title>
+<meta name="description" content="Voice, fonts, theme and sounds.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&family=Playpen+Sans:wght@400;500;600;700;800&family=Playpen+Sans+Arabic:wght@400;700;800&family=Scheherazade+New:wght@400;700&display=swap">
+<style>
+html{color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+:root{
+  --bg:#F2F6EA; --card:#FBFCF6; --ink:#2E3D2A; --muted:#5E7157; --sage:#607D51; --sage-2:#849C7D; --line:#CBD8C0; --soft:#E3ECD8; --hi:#FFF6D8; --ok:#3F7A3A; --bad:#A4493E; --on-forest:#FFFFFF;
+  --ui:'Playpen Sans','Trebuchet MS',system-ui,sans-serif;
+  --ar:'Playpen Sans Arabic','Scheherazade New','Noto Naskh Arabic',serif;
+  --arh:'Scheherazade New','Noto Naskh Arabic','Playpen Sans Arabic',serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#182016;--card:#222C1F;--ink:#E7EFDF;--muted:#A5B79B;--sage:#9DBF8B;--sage-2:#7E9A73;--line:#3A4A35;--soft:#2C3A28;--hi:#4A4020;--ok:#8FD085;--bad:#E69A8F;--on-forest:#142012;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#182016;--card:#222C1F;--ink:#E7EFDF;--muted:#A5B79B;--sage:#9DBF8B;--sage-2:#7E9A73;--line:#3A4A35;--soft:#2C3A28;--hi:#4A4020;--ok:#8FD085;--bad:#E69A8F;--on-forest:#142012;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:16px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:30}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px;border-radius:10px}
+.arh{font-family:var(--arh);direction:rtl;unicode-bidi:isolate;line-height:1.9}
+.ar{font-family:var(--ar);direction:rtl;unicode-bidi:isolate;line-height:1.9}
+.rom{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1080px;margin:0 auto}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));background:var(--card);border-bottom:2px solid var(--line)}
+main{padding-top:20px}
+.lesson{display:grid;grid-template-columns:minmax(150px,260px) 1fr;gap:12px 28px;align-items:start;animation:enter .35s ease both}
+@keyframes enter{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.teacher{position:sticky;top:96px;display:grid;justify-items:center;gap:6px}
+.teacher img{height:min(50vh,420px);width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(40,60,30,.22));animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}
+.teacher img.talking{animation:talk .45s ease-in-out infinite}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes talk{50%{transform:translateY(-5px) rotate(-1deg)}}
+.tag{font-weight:800;color:var(--sage);font-size:.9rem;background:var(--soft);padding:2px 14px;border-radius:999px}
+.talk{display:grid;gap:18px;min-width:0}
+.bubble{position:relative;background:var(--card);border:3px solid var(--sage-2);border-radius:28px;padding:16px 22px 18px;min-height:96px}
+.bubble::before{content:"";position:absolute;left:-15px;top:40px;width:26px;height:26px;background:var(--card);border-left:3px solid var(--sage-2);border-bottom:3px solid var(--sage-2);transform:rotate(45deg);border-bottom-left-radius:6px}
+.bubble h2{margin:0 0 4px;font-size:1.25rem;color:var(--sage);font-weight:800;line-height:1.25}
+.bubble p{margin:0;font-size:1.08rem;max-width:62ch}
+.stage{position:relative;background:var(--card);border:2px dashed var(--line);border-radius:26px;padding:20px;min-width:0;animation:enter .35s .08s ease both}
+.deco{position:absolute;width:70px;height:auto;pointer-events:none;animation:bob 4s ease-in-out infinite;filter:drop-shadow(0 4px 4px rgba(40,60,30,.22));z-index:2}
+.deco.tr{top:-28px;right:-10px;rotate:10deg}
+@keyframes bob{50%{translate:0 -9px}}
+.btn{border:0;background:var(--sage);color:var(--on-forest);font-weight:700;padding:11px 24px;border-radius:999px;font-size:1.02rem;box-shadow:0 3px 0 rgba(0,0,0,.15);text-decoration:none;display:inline-block;font-family:var(--ui)}
+.btn.ghost{background:var(--soft);color:var(--ink);box-shadow:none;border:2px solid var(--line)}
+.btn:active{transform:translateY(2px)}
+.btn[disabled]{opacity:.45;cursor:default}
+.task{font-size:1.2rem;font-weight:800;margin:0 0 12px;text-align:center}
+.sub{color:var(--muted);margin:0;font-size:.95rem}
+@media (max-width:760px){
+  .lesson{grid-template-columns:92px 1fr;gap:10px 12px}
+  .teacher{position:static;align-self:start}
+  .teacher img{height:150px}
+  .tag{font-size:.72rem;padding:0 8px}
+  .talk{display:contents}
+  .bubble{grid-column:2;grid-row:1;padding:10px 14px;border-radius:22px;min-height:84px}
+  .bubble::before{left:-13px;top:28px;width:20px;height:20px}
+  .bubble h2{font-size:1.05rem}
+  .bubble p{font-size:.98rem}
+  .stage{grid-column:1/-1;grid-row:2;padding:14px}
+  .deco{width:52px}
+}
+.prev{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:10px 14px;display:grid;gap:2px;justify-items:center;text-align:center;margin-bottom:6px}
+.prev .row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;direction:rtl;font-size:3.2rem;line-height:1.6}
+.prev .row.small{font-size:2.6rem}
+.sec{margin:18px 0 0}
+.sec h3{margin:0;font-size:1.05rem;color:var(--sage);letter-spacing:.02em}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:14px 0;border-bottom:1.5px dashed var(--line)}
+.setrow:last-child{border-bottom:0}
+.setrow>div:first-child{flex:1 1 230px;min-width:0}
+.setrow b{display:block;font-size:1rem}
+.setrow small{display:block;color:var(--muted);font-size:.85rem;line-height:1.35}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font-family:var(--ui);font-weight:700;font-size:.9rem;padding:9px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:42px}
+.seg button.on{background:var(--sage);border-color:var(--sage);color:var(--on-forest)}
+.sw{display:flex;align-items:center;gap:10px}
+.sw span{font-weight:700;font-size:.9rem;color:var(--muted);min-width:28px;text-align:right}
+.switch{width:62px;height:36px;border-radius:999px;border:2px solid var(--line);background:var(--soft);position:relative;padding:0;flex:0 0 auto}
+.switch i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--sage-2);transition:transform .2s}
+.switch.on{background:var(--sage);border-color:var(--sage)}
+.switch.on i{transform:translateX(26px);background:var(--on-forest)}
+select.vsel{font:inherit;padding:9px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%;min-width:200px}
+.note{background:var(--soft);border-radius:14px;padding:8px 12px;font-size:.88rem;margin:6px 0 0}
+.rowb{display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
+.btn.warn{background:var(--bad);color:#fff}
+:root[data-theme="dark"] .btn.warn{color:#142012}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-size:.9rem;z-index:50;max-width:min(92vw,420px);text-align:center}
+
+/* shared top bar */
+:root{--ybar-h:58px}
+.ybar{display:flex;align-items:center;gap:8px;max-width:1080px;margin:0 auto}
+.ylogo{flex:0 0 auto;display:block}
+.ylogo img{height:40px;width:auto;display:block}
+:root[data-theme="dark"] .ylogo img{filter:brightness(1.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ylogo img{filter:brightness(1.6)}}
+.ytabs{margin-left:auto;display:flex;gap:2px;min-width:0}
+.ytabs a{display:grid;justify-items:center;gap:1px;min-width:54px;padding:5px 6px 4px;border-radius:14px;text-decoration:none;color:var(--muted);font-family:var(--ui,var(--font));font-weight:700;font-size:.68rem;line-height:1.15}
+.ytabs a:hover{background:var(--soft,var(--pale))}
+.ytabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ytabs a[aria-current="page"]{background:var(--forest,var(--sage));color:var(--on-forest,#fff)}
+.ytabs a:focus-visible{outline:3px solid var(--forest,var(--sage));outline-offset:2px}
+@media (max-width:420px){.ytabs a{min-width:46px;padding-inline:3px}.ylogo img{height:34px}}
+:root[data-motion="reduce"] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.arh,.ar{zoom:var(--ars,1)}
+.arh .arh,.arh .ar,.ar .ar,.ar .arh{zoom:1}
+
+</style>
+<script>
+/* shared settings, voice and top bar for every page */
+window.YS=(function(){
+  var KEY='yas_settings',D={theme:'auto',arfont:'auto',arsize:'m',font:'play',voice:true,vname:'',speed:'slow',sfx:true,motion:'auto',typing:true,auto:false};
+  var st={};for(var k in D)st[k]=D[k];
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');for(var k2 in sv)if(k2 in D)st[k2]=sv[k2]}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  var FONTS={round:"'Playpen Sans Arabic','Scheherazade New','Noto Naskh Arabic',serif",scheh:"'Scheherazade New','Noto Naskh Arabic',serif",naskh:"'Noto Naskh Arabic','Scheherazade New',serif"};
+  var UI={play:"'Playpen Sans','Trebuchet MS',system-ui,sans-serif",clear:"'Atkinson Hyperlegible','Trebuchet MS',system-ui,sans-serif"};
+  function apply(){
+    var r=document.documentElement;
+    if(st.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',st.theme);
+    var lt=st.arfont==='auto'?FONTS.round:FONTS[st.arfont],mk=st.arfont==='auto'?FONTS.scheh:FONTS[st.arfont];
+    r.style.setProperty('--ar',lt);r.style.setProperty('--arfont',lt);r.style.setProperty('--arh',mk);
+    r.style.setProperty('--ars',String({s:.88,m:1,l:1.2}[st.arsize]||1));
+    r.style.setProperty('--ui',UI[st.font]||UI.play);r.style.setProperty('--font',UI[st.font]||UI.play);
+    r.setAttribute('data-motion',st.motion);
+  }
+  var canSpeak='speechSynthesis' in window;
+  function voices(){return canSpeak?speechSynthesis.getVoices().filter(function(v){return /^ar/i.test(v.lang)}):[]}
+  function voice(){var vs=voices();for(var i=0;i<vs.length;i++)if(vs[i].name===st.vname)return vs[i];return vs[0]||null}
+  function rate(){return {vslow:.5,slow:.7,normal:.9}[st.speed]||.7}
+  /* returns 'ok' | 'off' | 'unsupported' | 'novoice' */
+  function speak(text,el,cb){
+    if(!st.voice){if(cb)cb();return 'off'}
+    if(!canSpeak){if(cb)cb();return 'unsupported'}
+    if(!voices().length){if(cb)cb();return 'novoice'}
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text),v=voice();u.lang=v?v.lang:'ar-SA';if(v)u.voice=v;u.rate=rate();
+    if(el)el.classList.add('on');
+    u.onend=u.onerror=function(){if(el)el.classList.remove('on');if(cb)cb()};
+    speechSynthesis.speak(u);return 'ok';
+  }
+  function stop(){if(canSpeak)speechSynthesis.cancel()}
+  function rm(){return st.motion==='reduce'||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)}
+  var ICON={
+    home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    learn:'<path d="M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v14c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 6v14"/>',
+    shapes:'<path d="M3 5v6a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5V5"/><circle cx="12" cy="20" r="1.6" fill="currentColor" stroke="none"/>',
+    rules:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 14l2 2 4-4"/>',
+    practice:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    settings:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'
+  };
+  var TABS=[['home','index.html','Home'],['learn','learn.html','Lessons'],['shapes','shapes.html','Shapes'],['rules','rules.html','Rules'],['practice','practice.html','Practice'],['settings','settings.html','Settings']];
+  function icon(n,cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>'}
+  function mount(page){
+    var h='<div class="ybar"><a class="ylogo" href="index.html" aria-label="Teacher Yasmina, home"><img src="img/logo.png" alt="Teacher Yasmina"></a><nav class="ytabs" aria-label="Site sections">';
+    TABS.forEach(function(t){h+='<a href="'+t[1]+'" data-p="'+t[0]+'"'+(t[0]===page?' aria-current="page"':'')+'>'+icon(t[0])+'<span>'+t[2]+'</span></a>'});
+    var el=document.getElementById('ybar');if(el)el.innerHTML=h+'</nav></div>';
+  }
+  apply();
+  return {get:function(){return st},set:function(k,v){st[k]=v;save();apply()},reset:function(){for(var k in D)st[k]=D[k];save();apply()},defaults:D,apply:apply,
+    canSpeak:canSpeak,voices:voices,voice:voice,rate:rate,speak:speak,stop:stop,rm:rm,mount:mount,icon:icon,FONTS:FONTS};
+})();
+
+</script>
+</head>
+<body>
+<header class="top"><div id="ybar"></div></header>
+<main class="wrap">
+  <section class="lesson">
+    <div class="teacher"><img id="pose" src="img/y-explain-wide.webp" alt="Yasmina the teacher"><span class="tag">Yasmina</span></div>
+    <div class="talk">
+      <div class="bubble"><h2>Make it yours</h2><p id="bubbleText">Choose what feels comfortable. Your choices are saved on this device and used on every page.</p></div>
+      <div class="stage" id="stage"><img class="deco tr" alt="" src="img/s-flower-simple.webp"></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+'use strict';
+YS.mount('settings');
+var $=function(s){return document.querySelector(s)};
+var say=function(t){$('#bubbleText').textContent=t};
+function toast(t){var e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},3000)}
+var AC=null;
+function chime(){if(!YS.get().sfx)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();[784,1175].forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.1;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.15,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.22);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.25)})}catch(e){}}
+function seg(k,title,desc,opts){var cur=YS.get()[k];return '<div class="setrow"><div><b>'+title+'</b>'+(desc?'<small>'+desc+'</small>':'')+'</div><div class="seg" role="radiogroup" aria-label="'+title+'">'+opts.map(function(o){var on=cur===o[0];return '<button type="button" role="radio" aria-checked="'+on+'" class="'+(on?'on':'')+'" data-k="'+k+'" data-v="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div></div>'}
+function sw(k,title,desc){var on=!!YS.get()[k];return '<div class="setrow"><div><b>'+title+'</b><small>'+desc+'</small></div><div class="sw"><span>'+(on?'On':'Off')+'</span><button type="button" class="switch'+(on?' on':'')+'" role="switch" aria-checked="'+on+'" aria-label="'+title+'" data-t="'+k+'"><i></i></button></div></div>'}
+function voiceRow(){
+  var vs=YS.voices(),cur=YS.voice(),h='<div class="setrow"><div><b>Arabic voice</b><small>The voice that reads Arabic aloud. It comes from your device.</small></div><div>';
+  if(vs.length){h+='<select class="vsel" id="vsel" aria-label="Arabic voice">'+vs.map(function(v){return '<option value="'+v.name.replace(/"/g,'&quot;')+'"'+(cur&&cur.name===v.name?' selected':'')+'>'+v.name+' ('+v.lang+')</option>'}).join('')+'</select>'}
+  else h+='<span class="sub">'+(YS.canSpeak?'No Arabic voice found':'Speech is not supported here')+'</span>';
+  return h+'</div></div>';
+}
+var arPrev={auto:'Auto',round:'Round',scheh:'Classic',naskh:'Naskh'};
+function render(focus){
+  var s=YS.get();
+  var h='<div class="prev"><div class="row arh"><span class="ar">ب</span><span class="ar">ب‍</span><span class="ar">‍ب‍</span><span class="ar">‍ب</span></div><div class="row small arh"><span>بَ</span><span>بِ</span><span>بُ</span><span>بْ</span><span>بّ</span><span>بٌ</span></div><div class="row small arh"><span>كِتَابٌ</span><span>مَدْرَسَة</span></div><p class="sub">This is how Arabic will look.</p></div>';
+  h+='<div class="sec"><h3>LOOK</h3>'+
+   seg('theme','Theme','Dark is gentler on the eyes at night.',[['auto','Match my device'],['light','Light'],['dark','Dark']])+
+   seg('arfont','Arabic font','Auto uses a friendly round font for letters and a classic font where marks must be clear.',[['auto','Auto'],['round','Round'],['scheh','Classic'],['naskh','Naskh']])+
+   seg('arsize','Arabic size','',[['s','Small'],['m','Medium'],['l','Large']])+
+   seg('font','English font','Clear is easier to read for some people.',[['play','Playful'],['clear','Clear']])+
+   seg('motion','Animations','Turn them off if movement bothers you.',[['auto','Match my device'],['reduce','Reduce']])+'</div>';
+  h+='<div class="sec"><h3>SOUND</h3>'+
+   sw('voice','Arabic voice','Lets the speaker buttons read Arabic aloud.')+voiceRow()+
+   seg('speed','Voice speed','Slow is best for beginners.',[['vslow','Very slow'],['slow','Slow'],['normal','Normal']])+
+   sw('sfx','Sound effects','Short sounds for right and wrong answers. No music.')+
+   sw('auto','Read the word after I build it','In Letter Shapes, plays the finished word.')+
+   '<div class="rowb"><button type="button" class="btn ghost" id="tv">Test voice</button><button type="button" class="btn ghost" id="ts">Test sound</button></div><p class="note" id="vstat"></p></div>';
+  h+='<div class="sec"><h3>YASMINA</h3>'+sw('typing','Yasmina types her words','She writes each message letter by letter. Turn off to show it at once.')+'</div>';
+  h+='<div class="sec"><h3>PROGRESS</h3><div class="setrow"><div><b>Start again</b><small>Delete saved stars and stickers. This cannot be undone.</small></div><div class="rowb" style="padding:0"><button type="button" class="btn ghost" data-r="lessons">Lessons</button><button type="button" class="btn ghost" data-r="practice">Practice</button><button type="button" class="btn ghost" data-r="shapes">Shapes</button><button type="button" class="btn ghost" data-r="rules">Rules</button></div></div>'+
+   '<div class="rowb"><button type="button" class="btn ghost" id="defs">Reset settings to defaults</button></div></div>';
+  var st=$('#stage');var keep=st.querySelector('.deco');st.innerHTML=h;if(keep)st.insertBefore(keep,st.firstChild);
+  var vstat=$('#vstat');var vs=YS.voices();vstat.textContent=!s.voice?'The voice is off.':vs.length?'Voice ready: '+(YS.voice()?YS.voice().name:vs[0].name)+'.':(YS.canSpeak?'No Arabic voice found on this device. Add an Arabic text-to-speech voice in your device settings, then reload this page.':'This browser cannot play speech.');
+  if(focus){var f=st.querySelector(focus);if(f)f.focus()}
+}
+var MSG={theme:'Done! The new theme is on.',arfont:'Lovely. Look at the letters above.',arsize:'Is that size comfortable?',font:'Got it. The English text changes too.',motion:'Okay, I will move accordingly.',speed:'Slow is great for practising.',typing:'Okay!'};
+var armed=null;
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button');if(!t)return;
+  if(t.dataset.k){YS.set(t.dataset.k,t.dataset.v);say(MSG[t.dataset.k]||'Saved.');render('[data-k="'+t.dataset.k+'"][data-v="'+t.dataset.v+'"]');return}
+  if(t.dataset.t){var k=t.dataset.t;YS.set(k,!YS.get()[k]);say(k==='voice'&&YS.get().voice?'The voice is on. Press Test voice to hear me.':'Saved.');render('[data-t="'+k+'"]');if(k==='sfx')chime();return}
+  if(t.id==='tv'){var r=YS.speak('أَهْلًا وَسَهْلًا',t);if(r!=='ok')toast(r==='off'?'The voice is off. Turn it on above.':r==='unsupported'?'This browser cannot play speech.':'No Arabic voice on this device yet.');return}
+  if(t.id==='ts'){if(!YS.get().sfx){toast('Sound effects are off.');return}chime();return}
+  if(t.id==='defs'){YS.reset();say('All settings are back to normal.');render();return}
+  if(t.dataset.r){
+    if(armed!==t){if(armed){armed.textContent=armed.dataset.l;armed.classList.remove('warn')}armed=t;t.dataset.l=t.textContent;t.textContent='Tap again to delete';t.classList.add('warn');setTimeout(function(){if(armed===t){t.textContent=t.dataset.l;t.classList.remove('warn');armed=null}},4000);return}
+    var which=t.dataset.r,keys=[];
+    if(which==='practice')keys=['yasA_best','yasA_earn','yasA_champ'];else if(which==='shapes')keys=['ls-progress'];else if(which==='rules')keys=['brr_done','brr_seen','brr_champ'];else keys=['yas_done'];
+    try{keys.forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+    t.textContent=t.dataset.l;t.classList.remove('warn');armed=null;say('Done. That progress is cleared.');toast('Progress cleared.');return}
+});
+document.addEventListener('change',function(e){if(e.target.id==='vsel'){YS.set('vname',e.target.value);say('Good choice. Press Test voice to hear it.');render('#vsel')}});
+if(YS.canSpeak)speechSynthesis.onvoiceschanged=function(){render()};
+render();
+})();
+
+</script>
+</body>
+</html>

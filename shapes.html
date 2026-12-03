@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Letter Shapes | Teacher Yasmina</title>
+<meta name="description" content="How Arabic letters change shape inside words.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&family=Playpen+Sans:wght@400;500;600;700;800&family=Playpen+Sans+Arabic:wght@400;700;800&family=Scheherazade+New:wght@400;700&display=swap">
+<style>
+html{color-scheme:light}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+
+/* Layout: sticky step nav, Yasmina's teaching row (pose + speech bubble) above one activity card at a time, on a soft Sage picture. */
+:root {
+  --paper:#F6F8EE; --card:#FBFCF6; --card-a:rgba(251,252,246,.95); --line:#C9D3B0; --dash:#B9C49C;
+  --forest:#607D51; --sage:#849C7D; --pale:#D3DCBA; --pale-a:rgba(211,220,186,.45); --sand:#C9BF97;
+  --deep:#3E5634; --ink:#24331F; --soft:#4E6046; --muted:#8A9680; --kick:#E4EBCF;
+  --on-forest:#FBFCF6; --on-sage:#24331F; --on-sand:#24331F; --scene-ov:transparent;
+  --font:'Playpen Sans','Trebuchet MS',system-ui,sans-serif;
+  --arfont:'Playpen Sans Arabic','Scheherazade New','Noto Naskh Arabic','Geeza Pro',serif;
+  --ars:1;
+  --bgimg:url('img/bg-6-tulips-slide.jpg');
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper:#151D13; --card:#202B1D; --card-a:rgba(32,43,29,.95); --line:#3A4A35; --dash:#4B5E44;
+  --forest:#7FA06D; --sage:#7E9A72; --pale:#2C3A28; --pale-a:rgba(44,58,40,.45); --sand:#C9BF97;
+  --deep:#C4DAB0; --ink:#E6EEDA; --soft:#B3C2A4; --muted:#93A485; --kick:#2C3A28;
+  --on-forest:#12200E; --on-sage:#10190D; --on-sand:#24331F; --scene-ov:rgba(14,20,12,.8);
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --paper:#151D13; --card:#202B1D; --card-a:rgba(32,43,29,.95); --line:#3A4A35; --dash:#4B5E44;
+  --forest:#7FA06D; --sage:#7E9A72; --pale:#2C3A28; --pale-a:rgba(44,58,40,.45); --sand:#C9BF97;
+  --deep:#C4DAB0; --ink:#E6EEDA; --soft:#B3C2A4; --muted:#93A485; --kick:#2C3A28;
+  --on-forest:#12200E; --on-sage:#10190D; --on-sand:#24331F; --scene-ov:rgba(14,20,12,.8);
+  color-scheme: dark;
+}
+:root[data-arfont="naskh"]{--arfont:'Noto Naskh Arabic','Scheherazade New','Geeza Pro',serif}
+:root[data-arfont="scheh"]{--arfont:'Scheherazade New','Noto Naskh Arabic','Geeza Pro',serif}
+:root[data-font="clear"]{--font:'Atkinson Hyperlegible','Trebuchet MS',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.55 var(--font);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 40px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:20}
+body[data-view="start"]{--bgimg:url('img/bg-6-tulips-slide.jpg')}
+body[data-view="shapes"],body[data-view="chart"]{--bgimg:url('img/bg-1-blobs-slide.jpg')}
+body[data-view="joins"]{--bgimg:url('img/bg-2-gingham-slide.jpg')}
+body[data-view="build"]{--bgimg:url('img/bg-4-icons-slide.jpg')}
+body[data-view="choose"]{--bgimg:url('img/bg-3-stars-slide.jpg')}
+#scene{position:fixed;inset:0;background:var(--paper) var(--bgimg) center/cover no-repeat;z-index:0}
+#scene::after{content:"";position:absolute;inset:0;background:var(--scene-ov)}
+#view .ar{zoom:var(--ars,1)}
+.app{position:relative;z-index:1;max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.ar{font-family:var(--arfont);direction:rtl;unicode-bidi:isolate;letter-spacing:0;font-weight:700;line-height:1.8;color:var(--deep)}
+h1,h2,h3,p{margin:0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--forest)}
+h1{font-size:clamp(26px,5vw,36px);font-weight:800;line-height:1.3;color:var(--deep)}
+h2{font-size:clamp(22px,4vw,28px);font-weight:800;line-height:1.35;color:var(--deep);text-wrap:balance}
+h3{font-size:19px;font-weight:700;color:var(--deep)}
+.small{font-size:15px;color:var(--soft)}
+.card{background:var(--card-a);border:1.5px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,28px)}
+.top{display:flex;flex-direction:column;gap:2px;padding-top:6px}
+.top .card{padding:14px 20px}
+
+/* step nav */
+nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--ybar-h,62px) + 6px);z-index:10;background:var(--card-a);border:1.5px solid var(--line);border-radius:20px;padding:6px;
+  display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;scroll-snap-align:center;text-decoration:none;color:var(--soft);font-weight:700;font-size:15px;padding:9px 16px;border-radius:14px;white-space:nowrap;display:flex;gap:8px;align-items:center}
+nav a[aria-current="page"]{background:var(--forest);color:var(--on-forest)}
+nav a .tick{font-size:13px;color:var(--sage)}
+nav a[aria-current="page"] .tick{color:var(--on-forest)}
+
+/* teacher */
+.teacher-row{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:end;padding-inline:2px}
+#tImg{height:clamp(150px,26vw,230px);width:auto;display:block;animation:rise .5s ease-out both}
+.bubble{position:relative;background:var(--card-a);border:3px solid var(--sage);border-radius:24px;padding:16px 20px;margin-bottom:clamp(40px,8vw,90px);animation:pop .4s .15s ease-out both}
+.bubble::before{content:"";position:absolute;left:-18px;bottom:30px;width:26px;height:26px;background:var(--card-a);border-left:3px solid var(--sage);border-bottom:3px solid var(--sage);transform:rotate(45deg);border-radius:0 0 0 8px}
+.bubble p{font-size:clamp(18px,2.6vw,22px);line-height:1.5;font-weight:500;position:relative}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes pop{from{opacity:0;transform:scale(.93)}}
+.swap{animation:none!important}
+
+/* buttons */
+.btn{font:700 17px/1.2 var(--font);border:2px solid var(--forest);background:var(--forest);color:var(--on-forest);padding:13px 22px;border-radius:16px;cursor:pointer;min-height:48px}
+.btn.alt{background:var(--card);color:var(--deep);border-color:var(--sage)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+button{font-family:inherit}
+
+/* position chips */
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 14px/1 var(--font);padding:8px 14px;border-radius:999px;border:2px solid transparent;cursor:default}
+.c-alone{background:var(--deep);color:var(--card)}
+.c-begin{background:var(--forest);color:var(--on-forest)}
+.c-middle{background:var(--sage);color:var(--on-sage)}
+.c-end{background:var(--sand);color:var(--on-sand)}
+button.chip{cursor:pointer;min-height:42px}
+button.chip:not(.on){opacity:.62}
+button.chip.on{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--deep)}
+
+/* shapes view */
+.grid-letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
+.lt{background:var(--card);border:2px solid var(--line);border-radius:16px;min-height:62px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.lt .ar{font-size:34px;line-height:1.5}
+.lt.sel{background:var(--forest);border-color:var(--forest)}
+.lt.sel .ar{color:var(--on-forest)}
+.lt.wide{grid-column:span 2}
+.split{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:820px){.split{grid-template-columns:1.05fr .95fr}}
+.stage{display:flex;direction:rtl;align-items:center;justify-content:center;gap:10px;min-height:190px;border-radius:20px;background:var(--pale);padding:14px}
+.stage .ar{font-size:clamp(96px,22vw,150px);line-height:1.5}
+.ghost{width:clamp(44px,9vw,68px);height:clamp(70px,14vw,100px);border:2.5px dashed var(--sage);border-radius:16px;display:flex;align-items:center;justify-content:center;color:var(--sage);font-weight:800;font-size:22px;direction:ltr}
+.stage-cap{text-align:center;margin-top:10px}
+.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:520px){.forms{grid-template-columns:repeat(2,1fr)}}
+.fcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 6px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.fcard .ar{font-size:54px;line-height:1.6}
+.fcard.on{border-color:var(--deep);border-width:3px}
+.fcard small{font-size:13px;color:var(--soft);text-align:center;min-height:18px}
+.family{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.family .lt{width:58px;min-height:58px}
+.rowhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+/* joins */
+.six{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:8px}
+.six div{background:var(--pale);border-radius:16px;text-align:center;padding:6px 4px 8px}
+.six .ar{font-size:44px;line-height:1.5;display:block}
+.six small{font-size:14px;font-weight:600;color:var(--deep)}
+.demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.demo div{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;text-align:center}
+.demo .ar{font-size:64px;display:block}
+.q-big{font-size:clamp(110px,26vw,170px);text-align:center;line-height:1.5;display:block;background:var(--pale);border-radius:22px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.answers{grid-template-columns:1fr}}
+.ans{font:700 18px/1.3 var(--font);padding:16px;border-radius:18px;border:2.5px solid var(--sage);background:var(--card);color:var(--deep);cursor:pointer;min-height:58px}
+.ans.good{background:var(--forest);border-color:var(--forest);color:var(--on-forest)}
+.ans.miss{background:var(--sand);border-color:var(--sand);color:var(--on-sand)}
+.ans:disabled{cursor:default}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--pale);border:2px solid var(--sage)}
+.dots i.y{background:var(--forest);border-color:var(--forest)}
+.dots i.n{background:var(--sand);border-color:var(--sand)}
+.dots i.now{border-color:var(--deep);transform:scale(1.2)}
+.stars{font-size:38px;letter-spacing:6px;color:var(--forest);direction:ltr}
+.stars .off{color:var(--dash)}
+.center{text-align:center;align-items:center}
+
+/* build + choose */
+.wordline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.slots{display:flex;direction:rtl;gap:10px;justify-content:center;flex-wrap:wrap;min-height:110px}
+.slot{width:clamp(64px,16vw,96px);height:clamp(84px,18vw,116px);border:2.5px dashed var(--sage);border-radius:18px;display:flex;align-items:center;justify-content:center;background:var(--pale-a);position:relative}
+.slot .ar{font-size:clamp(50px,11vw,72px);line-height:1.5}
+.slot.fill{border-style:solid;background:var(--pale);border-color:var(--forest)}
+.slot b{position:absolute;top:2px;right:8px;font:700 12px var(--font);color:var(--muted);direction:ltr}
+.slot.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tray{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.piece{background:var(--card);border:2.5px solid var(--sage);border-radius:18px;min-width:76px;height:92px;cursor:pointer;padding:0 10px;display:flex;align-items:center;justify-content:center}
+.piece .ar{font-size:56px;line-height:1.5}
+.piece:disabled{opacity:.25;cursor:default}
+.word-done{text-align:center;background:var(--pale);border-radius:22px;padding:6px 10px}
+.word-done .ar{font-size:clamp(80px,20vw,130px);line-height:1.6;display:block}
+.word-done .ar span.l{color:var(--deep)}
+.wordq{text-align:center;background:var(--pale);border-radius:22px;padding:6px 10px}
+.wordq .ar{font-size:clamp(76px,19vw,120px);line-height:1.6;display:block}
+.blank{display:inline-block;min-width:.85em;border-bottom:5px dashed var(--forest);color:var(--forest);text-align:center;margin-inline:.05em;line-height:1.1;vertical-align:baseline}
+.good-letter{color:var(--forest)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.opt{background:var(--card);border:2.5px solid var(--sage);border-radius:18px;height:104px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.opt .ar{font-size:62px;line-height:1.5}
+.opt.good{background:var(--forest);border-color:var(--forest)}
+.opt.good .ar{color:var(--on-forest)}
+.opt.miss{background:var(--sand);border-color:var(--sand)}
+.opt:disabled{cursor:default}
+
+
+/* settings */
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0;border-bottom:1.5px dashed var(--dash)}
+.setrow:last-of-type{border-bottom:0}
+.setrow > div:first-child{flex:1 1 220px;min-width:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:700 15px/1.2 var(--font);padding:10px 14px;border-radius:14px;border:2px solid var(--sage);background:var(--card);color:var(--deep);cursor:pointer;min-height:44px}
+.seg button.on{background:var(--forest);border-color:var(--forest);color:var(--on-forest)}
+.sw{display:flex;align-items:center;gap:10px}
+.sw span{font-weight:700;font-size:15px;color:var(--soft);min-width:28px}
+.switch{width:62px;height:36px;border-radius:999px;border:2px solid var(--sage);background:var(--pale);position:relative;cursor:pointer;padding:0;flex:0 0 auto}
+.switch i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:var(--sage);transition:transform .2s}
+.switch.on{background:var(--forest);border-color:var(--forest)}
+.switch.on i{transform:translateX(26px);background:var(--on-forest)}
+.preview{background:var(--pale);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.preview .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;direction:rtl}
+.preview .ar{font-size:60px;line-height:1.6}
+
+/* start */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.step{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;text-decoration:none;color:var(--ink);cursor:pointer}
+.step .n{width:36px;height:36px;border-radius:50%;background:var(--forest);color:var(--on-forest);font-weight:800;display:flex;align-items:center;justify-content:center}
+.step p{font-size:15px;color:var(--soft);line-height:1.45}
+.step .stars{font-size:20px;letter-spacing:3px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:520px){.four{grid-template-columns:repeat(2,1fr)}}
+.four div{background:var(--card);border:2px solid var(--line);border-radius:18px;text-align:center;padding:6px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.four .ar{font-size:56px;line-height:1.6}
+
+/* chart */
+.tablewrap{overflow-x:auto;border-radius:18px;border:1.5px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{padding:6px 10px;text-align:center;border-bottom:1px dashed var(--dash)}
+th{position:sticky;top:0;background:var(--pale);font-size:14px;color:var(--deep);padding:10px}
+td.nm{text-align:left;font-weight:700;color:var(--deep);cursor:pointer;white-space:nowrap}
+td .ar{font-size:38px;line-height:1.5;display:block}
+tr:hover td{background:var(--pale-a)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--deep);color:var(--card);padding:12px 18px;border-radius:16px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--ybar-h:62px}
+.ybarwrap{position:sticky;top:env(safe-area-inset-top,0px);z-index:25;background:var(--card);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));border-bottom:2px solid var(--line)}
+body{padding-block:0 40px}
+.app{padding-top:12px}
+
+/* shared top bar */
+:root{--ybar-h:58px}
+.ybar{display:flex;align-items:center;gap:8px;max-width:1080px;margin:0 auto}
+.ylogo{flex:0 0 auto;display:block}
+.ylogo img{height:40px;width:auto;display:block}
+:root[data-theme="dark"] .ylogo img{filter:brightness(1.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ylogo img{filter:brightness(1.6)}}
+.ytabs{margin-left:auto;display:flex;gap:2px;min-width:0}
+.ytabs a{display:grid;justify-items:center;gap:1px;min-width:54px;padding:5px 6px 4px;border-radius:14px;text-decoration:none;color:var(--muted);font-family:var(--ui,var(--font));font-weight:700;font-size:.68rem;line-height:1.15}
+.ytabs a:hover{background:var(--soft,var(--pale))}
+.ytabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ytabs a[aria-current="page"]{background:var(--forest,var(--sage));color:var(--on-forest,#fff)}
+.ytabs a:focus-visible{outline:3px solid var(--forest,var(--sage));outline-offset:2px}
+@media (max-width:420px){.ytabs a{min-width:46px;padding-inline:3px}.ylogo img{height:34px}}
+:root[data-motion="reduce"] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.arh,.ar{zoom:var(--ars,1)}
+.arh .arh,.arh .ar,.ar .ar,.ar .arh{zoom:1}
+
+</style>
+<script>
+/* shared settings, voice and top bar for every page */
+window.YS=(function(){
+  var KEY='yas_settings',D={theme:'auto',arfont:'auto',arsize:'m',font:'play',voice:true,vname:'',speed:'slow',sfx:true,motion:'auto',typing:true,auto:false};
+  var st={};for(var k in D)st[k]=D[k];
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');for(var k2 in sv)if(k2 in D)st[k2]=sv[k2]}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+  var FONTS={round:"'Playpen Sans Arabic','Scheherazade New','Noto Naskh Arabic',serif",scheh:"'Scheherazade New','Noto Naskh Arabic',serif",naskh:"'Noto Naskh Arabic','Scheherazade New',serif"};
+  var UI={play:"'Playpen Sans','Trebuchet MS',system-ui,sans-serif",clear:"'Atkinson Hyperlegible','Trebuchet MS',system-ui,sans-serif"};
+  function apply(){
+    var r=document.documentElement;
+    if(st.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',st.theme);
+    var lt=st.arfont==='auto'?FONTS.round:FONTS[st.arfont],mk=st.arfont==='auto'?FONTS.scheh:FONTS[st.arfont];
+    r.style.setProperty('--ar',lt);r.style.setProperty('--arfont',lt);r.style.setProperty('--arh',mk);
+    r.style.setProperty('--ars',String({s:.88,m:1,l:1.2}[st.arsize]||1));
+    r.style.setProperty('--ui',UI[st.font]||UI.play);r.style.setProperty('--font',UI[st.font]||UI.play);
+    r.setAttribute('data-motion',st.motion);
+  }
+  var canSpeak='speechSynthesis' in window;
+  function voices(){return canSpeak?speechSynthesis.getVoices().filter(function(v){return /^ar/i.test(v.lang)}):[]}
+  function voice(){var vs=voices();for(var i=0;i<vs.length;i++)if(vs[i].name===st.vname)return vs[i];return vs[0]||null}
+  function rate(){return {vslow:.5,slow:.7,normal:.9}[st.speed]||.7}
+  /* returns 'ok' | 'off' | 'unsupported' | 'novoice' */
+  function speak(text,el,cb){
+    if(!st.voice){if(cb)cb();return 'off'}
+    if(!canSpeak){if(cb)cb();return 'unsupported'}
+    if(!voices().length){if(cb)cb();return 'novoice'}
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text),v=voice();u.lang=v?v.lang:'ar-SA';if(v)u.voice=v;u.rate=rate();
+    if(el)el.classList.add('on');
+    u.onend=u.onerror=function(){if(el)el.classList.remove('on');if(cb)cb()};
+    speechSynthesis.speak(u);return 'ok';
+  }
+  function stop(){if(canSpeak)speechSynthesis.cancel()}
+  function rm(){return st.motion==='reduce'||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)}
+  var ICON={
+    home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    learn:'<path d="M2 5c3-1.5 6-1.5 10 1 4-2.5 7-2.5 10-1v14c-3-1.5-6-1.5-10 1-4-2.5-7-2.5-10-1z"/><path d="M12 6v14"/>',
+    shapes:'<path d="M3 5v6a5 5 0 0 0 5 5h8a5 5 0 0 0 5-5V5"/><circle cx="12" cy="20" r="1.6" fill="currentColor" stroke="none"/>',
+    rules:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 14l2 2 4-4"/>',
+    practice:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    settings:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'
+  };
+  var TABS=[['home','index.html','Home'],['learn','learn.html','Lessons'],['shapes','shapes.html','Shapes'],['rules','rules.html','Rules'],['practice','practice.html','Practice'],['settings','settings.html','Settings']];
+  function icon(n,cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>'}
+  function mount(page){
+    var h='<div class="ybar"><a class="ylogo" href="index.html" aria-label="Teacher Yasmina, home"><img src="img/logo.png" alt="Teacher Yasmina"></a><nav class="ytabs" aria-label="Site sections">';
+    TABS.forEach(function(t){h+='<a href="'+t[1]+'" data-p="'+t[0]+'"'+(t[0]===page?' aria-current="page"':'')+'>'+icon(t[0])+'<span>'+t[2]+'</span></a>'});
+    var el=document.getElementById('ybar');if(el)el.innerHTML=h+'</nav></div>';
+  }
+  apply();
+  return {get:function(){return st},set:function(k,v){st[k]=v;save();apply()},reset:function(){for(var k in D)st[k]=D[k];save();apply()},defaults:D,apply:apply,
+    canSpeak:canSpeak,voices:voices,voice:voice,rate:rate,speak:speak,stop:stop,rm:rm,mount:mount,icon:icon,FONTS:FONTS};
+})();
+
+</script>
+</head>
+<body>
+<div id="scene"></div>
+<div class="ybarwrap"><div id="ybar"></div></div>
+<div class="app">
+  <header class="top">
+    <div class="card">
+      <p class="kicker">Arabic with Yasmina</p>
+      <h1>Letter Shapes</h1>
+    </div>
+  </header>
+  <nav id="nav" aria-label="Lesson steps"></nav>
+  <section class="teacher-row" aria-live="polite">
+    <img id="tImg" src="img/y-wave.webp" data-pose="wave" alt="Yasmina, the teacher" height="230">
+    <div class="bubble" id="bubble"><p id="bubbleText"></p></div>
+  </section>
+  <main id="view"></main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+
+<script>
+
+(function(){
+'use strict';
+var ZWJ='‍';
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+
+/* ---------- data ---------- */
+var LETTERS=[
+ {c:'ا',n:'Alif',j:0,f:'a'},{c:'ب',n:'Baa',j:1,f:'b'},{c:'ت',n:'Taa',j:1,f:'b'},{c:'ث',n:'Thaa',j:1,f:'b'},
+ {c:'ج',n:'Jeem',j:1,f:'j'},{c:'ح',n:'Ḥaa',j:1,f:'j'},{c:'خ',n:'Khaa',j:1,f:'j'},
+ {c:'د',n:'Daal',j:0,f:'d'},{c:'ذ',n:'Dhaal',j:0,f:'d'},{c:'ر',n:'Raa',j:0,f:'r'},{c:'ز',n:'Zaay',j:0,f:'r'},
+ {c:'س',n:'Seen',j:1,f:'s'},{c:'ش',n:'Sheen',j:1,f:'s'},{c:'ص',n:'Ṣaad',j:1,f:'sd'},{c:'ض',n:'Ḍaad',j:1,f:'sd'},
+ {c:'ط',n:'Ṭaa',j:1,f:'t'},{c:'ظ',n:'Ẓaa',j:1,f:'t'},{c:'ع',n:'Ayn',j:1,f:'e'},{c:'غ',n:'Ghayn',j:1,f:'e'},
+ {c:'ف',n:'Faa',j:1,f:'q'},{c:'ق',n:'Qaaf',j:1,f:'q'},{c:'ك',n:'Kaaf',j:1,f:'k'},{c:'ل',n:'Laam',j:1,f:'l'},
+ {c:'م',n:'Meem',j:1,f:'m'},{c:'ن',n:'Noon',j:1,f:'b'},{c:'ه',n:'Haa',j:1,f:'h'},{c:'و',n:'Waaw',j:0,f:'w'},
+ {c:'ي',n:'Yaa',j:1,f:'b'},{c:'لا',n:'Laam-Alif',j:0,f:'la',sp:1}
+];
+var BY={}; LETTERS.forEach(function(l){BY[l.c]=l});
+var REAL=LETTERS.filter(function(l){return !l.sp});
+var NOJOIN=REAL.filter(function(l){return !l.j});
+
+var WORDS=[
+ {a:'باب',t:'baab',m:'door'},{a:'بيت',t:'bayt',m:'house'},{a:'يد',t:'yad',m:'hand'},{a:'دب',t:'dubb',m:'bear'},
+ {a:'نور',t:'noor',m:'light'},{a:'تين',t:'teen',m:'fig'},{a:'ليل',t:'layl',m:'night'},{a:'فيل',t:'feel',m:'elephant'},
+ {a:'جمل',t:'jamal',m:'camel'},{a:'قلم',t:'qalam',m:'pen'},{a:'ولد',t:'walad',m:'boy'},{a:'سمك',t:'samak',m:'fish'},
+ {a:'شمس',t:'shams',m:'sun'},{a:'عين',t:'ayn',m:'eye'},{a:'غيم',t:'ghaym',m:'clouds'},{a:'ثوب',t:'thawb',m:'garment'},
+ {a:'خبز',t:'khubz',m:'bread'},{a:'صبر',t:'sabr',m:'patience'},{a:'ضيف',t:'dayf',m:'guest'},{a:'طفل',t:'tifl',m:'child'},
+ {a:'ظل',t:'zill',m:'shadow'},{a:'ذهب',t:'dhahab',m:'gold'},{a:'كتاب',t:'kitaab',m:'book'},{a:'حليب',t:'haleeb',m:'milk'},
+ {a:'هلال',t:'hilaal',m:'crescent moon'}
+];
+
+var POS={alone:'Alone',begin:'Beginning',middle:'Middle',end:'End'};
+var POSORDER=['alone','begin','middle','end'];
+var POSES={wave:'y-wave.webp',wide:'y-explain-wide.webp',idea:'y-idea-point.webp',book:'y-book-open.webp',point:'y-pointer-book.webp',clap:'y-clap.webp',wink:'y-thumbs-wink.webp',side:'y-explain-side.webp',cheer:'y-cheer.webp'};
+
+/* ---------- letter logic ---------- */
+function forms(l){
+  var c=l.c;
+  return {alone:c, begin:l.j?c+ZWJ:c, middle:l.j?ZWJ+c+ZWJ:ZWJ+c, end:ZWJ+c};
+}
+function wordForms(chars){
+  return chars.map(function(ch,i){
+    var L=BY[ch];
+    var prev=i>0&&BY[chars[i-1]].j;
+    var next=L.j&&i<chars.length-1;
+    var pos=prev&&next?'middle':prev?'end':next?'begin':'alone';
+    return {ch:ch,L:L,pos:pos,s:(prev?ZWJ:'')+ch+(next?ZWJ:'')};
+  });
+}
+function ar(s,cls,tag){return '<span class="ar'+(cls?' '+cls:'')+'" lang="ar" dir="rtl">'+s+'</span>'}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pick(a,n){return shuffle(a).slice(0,n)}
+
+/* ---------- progress ---------- */
+var PROG={};
+try{PROG=JSON.parse(localStorage.getItem('ls-progress')||'{}')||{}}catch(e){PROG={}}
+function saveProg(k,n){ if((PROG[k]||0)<n){PROG[k]=n; try{localStorage.setItem('ls-progress',JSON.stringify(PROG))}catch(e){}} buildNav(); }
+function stars(n,sz){var h='<span class="stars" aria-label="'+n+' of 3 stars">';for(var i=1;i<=3;i++)h+=(i<=n?'★':'<span class="off">★</span>');return h+'</span>'}
+
+
+/* ---------- settings ---------- */
+var ST=YS.get();
+var AC=null;
+function tones(list){
+  if(!ST.sfx)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    var t=AC.currentTime;
+    list.forEach(function(n,i){
+      var o=AC.createOscillator(),g=AC.createGain();
+      o.type='sine';o.frequency.value=n[0];
+      var st=t+i*.13,d=n[1]||.14;
+      g.gain.setValueAtTime(0,st);g.gain.linearRampToValueAtTime(.16,st+.02);g.gain.exponentialRampToValueAtTime(.001,st+d);
+      o.connect(g);g.connect(AC.destination);o.start(st);o.stop(st+d+.02);
+    });
+  }catch(e){}
+}
+var SFX={good:[[660],[880]],bad:[[247,.2]],win:[[660],[784],[988,.25]]};
+
+/* ---------- audio (device voice, if available) ---------- */
+var toastT;
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2600)}
+function speak(text){
+  var r=YS.speak(text);
+  if(r==='off')toast('The voice is off. You can turn it on in Settings.');
+  else if(r==='unsupported')toast('Audio is not available on this device.');
+  else if(r==='novoice')toast('This device has no Arabic voice installed.');
+}
+
+/* ---------- teacher ---------- */
+function say(pose,text){
+  var img=$('#tImg');
+  if(img.getAttribute('data-pose')!==pose){img.setAttribute('data-pose',pose);img.src='img/'+POSES[pose]}
+  $('#bubbleText').textContent=text;
+  var b=$('#bubble'); b.style.animation='none'; img.style.animation='none';
+  void b.offsetWidth; b.style.animation=''; img.style.animation='';
+}
+
+/* ---------- navigation ---------- */
+var VIEWS=[['start','Start'],['shapes','Meet the shapes'],['joins','Joins or not'],['build','Build words'],['choose','Choose the shape'],['chart','Chart']];
+var KEYS={joins:'joins',build:'build',choose:'choose'};
+var S={view:'start',letter:'ب',pos:'alone',joins:null,build:null,choose:null};
+function buildNav(){
+  $('#nav').innerHTML=VIEWS.map(function(v){
+    var done=KEYS[v[0]]&&PROG[v[0]]?'<span class="tick" aria-label="done">★</span>':'';
+    return '<a href="#'+v[0]+'"'+(S.view===v[0]?' aria-current="page"':'')+'>'+v[1]+done+'</a>';
+  }).join('');
+}
+function show(v){
+  if(!VIEWS.some(function(x){return x[0]===v}))v='start';
+  S.view=v; S.shapesSaid=null; if(S.build)S.build.said=0; if(S.choose)S.choose.said=0; document.body.setAttribute('data-view',v); buildNav();
+  ({start:rStart,shapes:rShapes,joins:rJoins,build:rBuild,choose:rChoose,chart:rChart})[v]();
+  var a=$('#nav [aria-current]'); if(a&&a.scrollIntoView){try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}
+  window.scrollTo(0,0);
+}
+function go(v){ if(location.hash==='#'+v) show(v); else location.hash=v; }
+window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+
+/* ---------- START ---------- */
+function rStart(){
+  say('wave',"Hello, I'm Yasmina. In Arabic, a letter changes its shape depending on where it sits in a word. Let's learn the four shapes together.");
+  var b=BY['ب'],F=forms(b);
+  var four=POSORDER.map(function(p){return '<div>'+ar(F[p])+'<span class="chip c-'+p.replace('begin','begin')+'">'+POS[p]+'</span></div>'}).join('');
+  var steps=[
+   ['shapes','Meet the shapes','Tap a letter and see its four shapes.',null],
+   ['joins','Joins or not','Learn the six letters that never join forward.','joins'],
+   ['build','Build words','Put the shapes in order to make real words.','build'],
+   ['choose','Choose the shape','Pick the right shape for the gap in a word.','choose']
+  ].map(function(s,i){
+    return '<a class="step" href="#'+s[0]+'"><span class="n">'+(i+1)+'</span><h3>'+s[1]+'</h3><p>'+s[2]+'</p>'+(s[3]?stars(PROG[s[3]]||0):'')+'</a>';
+  }).join('');
+  $('#view').innerHTML=
+   '<div class="card stack"><div><p class="kicker">One letter, four shapes</p><h2>This is the letter Baa</h2><p class="small">Read from right to left, like Arabic does.</p></div>'+
+   '<div class="four">'+four+'</div>'+
+   '<p>The letter is the same. Only the way it connects changes. Four steps will make it feel natural.</p></div>'+
+   '<div class="card stack"><h2>Your lesson</h2><div class="steps">'+steps+'</div>'+
+   '<div class="btn-row"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#shapes">Start with step 1</a>'+
+   '<a class="btn alt" style="text-decoration:none;display:inline-flex;align-items:center" href="#chart">See the full chart</a></div></div>';
+}
+
+/* ---------- SHAPES ---------- */
+var SAYS={
+ j:function(l){return l.n+' joins on both sides, so it has four shapes. Tap each one.'},
+ n:function(l){return l.n+' never joins to the next letter, so it only has two different shapes: alone and end.'},
+ s:function(l){return 'Laam and Alif always join into this one special pair.'}
+};
+function rShapes(){
+  var l=BY[S.letter], F=forms(l);
+  if(l.sp&&(S.pos==='begin')) S.pos='alone';
+  var grid=LETTERS.map(function(x){
+    return '<button class="lt'+(x.c===S.letter?' sel':'')+(x.sp?' wide':'')+'" data-act="pick" data-c="'+x.c+'" aria-label="'+esc(x.n)+'" aria-pressed="'+(x.c===S.letter)+'">'+ar(x.c)+'</button>';
+  }).join('');
+  var hasPrev=S.pos==='middle'||S.pos==='end';
+  var hasNext=l.j&&(S.pos==='begin'||S.pos==='middle');
+  var stage='<div class="stage" aria-label="'+esc(l.n)+' in the '+POS[S.pos].toLowerCase()+' position">'+
+    (hasPrev?'<div class="ghost" aria-hidden="true">…</div>':'')+ar(F[S.pos])+(hasNext?'<div class="ghost" aria-hidden="true">…</div>':'')+'</div>';
+  var cap={
+    alone:'On its own, joined to nothing.',
+    begin:l.j?'At the start of a word. It joins to the letter after it.':'This letter never joins forward, so Beginning looks the same as Alone.',
+    middle:l.j?'In the middle. It joins to the letter before and the letter after.':'It joins only to the letter before it, so Middle looks the same as End.',
+    end:'At the end of a word. It joins to the letter before it.'
+  }[S.pos];
+  var chips=POSORDER.map(function(p){return '<button class="chip c-'+p+(p===S.pos?' on':'')+'" data-act="pos" data-p="'+p+'">'+POS[p]+'</button>'}).join('');
+  var cards=POSORDER.map(function(p){
+    var same=!l.j&&p==='begin'?'same as Alone':(!l.j&&p==='middle'?'same as End':'');
+    return '<button class="fcard'+(p===S.pos?' on':'')+'" data-act="pos" data-p="'+p+'" aria-label="'+POS[p]+'">'+ar(F[p])+'<span class="chip c-'+p+'">'+POS[p]+'</span><small>'+same+'</small></button>';
+  }).join('');
+  var fam=l.sp?[]:REAL.filter(function(x){return x.f===l.f});
+  var famHTML=fam.length>1?'<div><h3>Same shape, different dots</h3><div class="family" style="margin-top:8px">'+fam.map(function(x){return '<button class="lt'+(x.c===l.c?' sel':'')+'" data-act="pick" data-c="'+x.c+'" aria-label="'+esc(x.n)+'">'+ar(x.c)+'</button>'}).join('')+'</div></div>':'';
+  var idx=LETTERS.indexOf(l);
+  $('#view').innerHTML=
+   '<div class="card stack"><div class="rowhead"><h2>Pick a letter</h2><p class="small">Alphabet order</p></div><div class="grid-letters">'+grid+'</div></div>'+
+   '<div class="card stack"><div class="rowhead"><h2>'+esc(l.n)+'</h2><span class="chip '+(l.j?'c-begin':'c-end')+'">'+(l.sp?'Special pair':(l.j?'Joins on both sides':'Joins only backward'))+'</span></div>'+
+   '<div class="split"><div><div>'+stage+'<p class="stage-cap">'+cap+'</p></div><div class="btn-row" style="margin-top:12px;justify-content:center">'+chips+'</div></div>'+
+   '<div class="stack"><div class="forms">'+cards+'</div>'+famHTML+'</div></div>'+
+   '<div class="btn-row"><button class="btn alt" data-act="prev"'+(idx===0?' disabled':'')+'>‹ Previous letter</button><button class="btn" data-act="next"'+(idx===LETTERS.length-1?' disabled':'')+'>Next letter ›</button>'+
+   (idx===LETTERS.length-1?'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#joins">Go to step 2</a>':'')+'</div></div>';
+  if(!S.shapesSaid||S.shapesSaid!==l.c){S.shapesSaid=l.c; say('wide',(l.sp?SAYS.s(l):(l.j?SAYS.j(l):SAYS.n(l))))}
+}
+
+/* ---------- JOINS ---------- */
+function rJoins(){
+  if(!S.joins||S.joins.mode==='intro'){S.joins={mode:'intro'};joinsIntro();return}
+  if(S.joins.mode==='quiz'){say('idea','Does it join to the next letter? Think about the six that stay apart.');joinsQ()} else joinsDone();
+}
+function joinsIntro(){
+  say('idea','Six letters never join to the letter after them. Learn these six and you will avoid the most common mistake.');
+  var six=NOJOIN.map(function(l){return '<div>'+ar(l.c)+'<small>'+l.n+'</small></div>'}).join('');
+  var w1=wordForms(['ب','ي']).map(function(f){return f.s}).join('');
+  var w2=wordForms(['ا','ب']).map(function(f){return f.s}).join('');
+  $('#view').innerHTML=
+   '<div class="card stack"><div><p class="kicker">Step 2</p><h2>The six letters that stay apart</h2></div><div class="six">'+six+'</div>'+
+   '<div class="demo"><div>'+ar(w1)+'<p class="small"><b>Baa</b> joins to the next letter.</p></div><div>'+ar(w2)+'<p class="small"><b>Alif</b> stays apart. A small gap follows it.</p></div></div>'+
+   '<div class="btn-row"><button class="btn" data-act="jstart">Start practice</button></div></div>';
+}
+function joinsQ(){
+  var J=S.joins, q=J.qs[J.i], l=q;
+  var dots='<div class="dots" aria-hidden="true">'+J.qs.map(function(_,k){var r=J.res[k];return '<i class="'+(r===1?'y':r===0?'n':'')+(k===J.i?' now':'')+'"></i>'}).join('')+'</div>';
+  var ans=J.answered;
+  var yes='<button class="ans'+(ans!==null&&l.j?' good':'')+(ans===1&&!l.j?' miss':'')+'" data-act="jans" data-v="1"'+(ans!==null?' disabled':'')+'>Yes, it joins</button>';
+  var no='<button class="ans'+(ans!==null&&!l.j?' good':'')+(ans===0&&l.j?' miss':'')+'" data-act="jans" data-v="0"'+(ans!==null?' disabled':'')+'>No, it stays apart</button>';
+  var fb='';
+  if(ans!==null){
+    fb='<div class="btn-row"><button class="btn" data-act="jnext">'+(J.i===J.qs.length-1?'See my result':'Next letter ›')+'</button></div>';
+  }
+  $('#view').innerHTML='<div class="card stack"><div class="rowhead"><p class="kicker">Question '+(J.i+1)+' of '+J.qs.length+'</p>'+dots+'</div>'+
+   '<h2>Does this letter join to the letter after it?</h2>'+ar(l.c,'q-big')+'<div class="answers">'+yes+no+'</div>'+fb+'</div>';
+}
+function joinsDone(){
+  var J=S.joins, n=J.score, t=J.qs.length, st=n/t>=.9?3:n/t>=.7?2:1;
+  saveProg('joins',st);if(st===3)tones(SFX.win);
+  say(st===3?'cheer':'wink',st===3?'Perfect. You know which letters stay apart.':'Good work. Try again and the six will stick.');
+  $('#view').innerHTML='<div class="card stack center"><p class="kicker">Result</p><h2>'+n+' out of '+t+'</h2>'+stars(st)+
+   '<p>Remember the six: Alif, Daal, Dhaal, Raa, Zaay, Waaw.</p><div class="btn-row" style="justify-content:center"><button class="btn alt" data-act="jstart">Practice again</button><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#build">Next: build words</a></div></div>';
+}
+
+/* ---------- BUILD ---------- */
+function newBuild(i){
+  var w=WORDS[i], chars=Array.from(w.a), wf=wordForms(chars);
+  var pieces=wf.map(function(f,k){return {id:k,s:f.s}});
+  var sh=shuffle(pieces), tries=0;
+  while(tries++<8&&sh.every(function(p,k){return p.s===wf[k].s}))sh=shuffle(pieces);
+  S.build={i:i,wf:wf,placed:0,used:{},tray:sh,hints:0};
+}
+function rBuild(){
+  if(!S.build)newBuild(0);
+  var B=S.build, w=WORDS[B.i], done=B.placed===B.wf.length;
+  if(!done&&B.placed===0&&!B.said){B.said=1;say('book','Read from right to left. Tap the letters in the order you hear them: the first letter goes on the right.')}
+  var head='<div class="wordline"><div><p class="kicker">Word '+(B.i+1)+' of '+WORDS.length+'</p><h2>'+esc(w.m.charAt(0).toUpperCase()+w.m.slice(1))+' <span class="small">· '+esc(w.t)+'</span></h2></div>'+(ST.voice?'<button class="btn alt" data-act="listen" aria-label="Listen to the word">Listen</button>':'')+'</div>';
+  var body;
+  if(done){
+    body='<div class="word-done">'+ar(B.wf.map(function(f){return f.s}).join(''))+'</div>'+
+     '<div class="btn-row" style="justify-content:center">'+(B.i>0?'<button class="btn alt" data-act="bprev">‹ Previous word</button>':'')+
+     (B.i<WORDS.length-1?'<button class="btn" data-act="bnext">Next word ›</button>':'<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#choose">Go to step 4</a>')+'</div>';
+  }else{
+    var slots=B.wf.map(function(f,k){return '<div class="slot'+(k<B.placed?' fill':'')+'" data-slot="'+k+'"><b>'+(k+1)+'</b>'+(k<B.placed?ar(f.s):'')+'</div>'}).join('');
+    var tray=B.tray.map(function(p){return '<button class="piece" data-act="piece" data-id="'+p.id+'"'+(B.used[p.id]?' disabled':'')+' aria-label="letter shape">'+ar(p.s)+'</button>'}).join('');
+    body='<div class="slots" aria-label="Word slots, filled from the right">'+slots+'</div><div class="tray">'+tray+'</div>'+
+     '<div class="btn-row" style="justify-content:center"><button class="btn alt" data-act="hint">Give me a hint</button><button class="btn alt" data-act="breset">Start over</button></div>';
+  }
+  $('#view').innerHTML='<div class="card stack">'+head+body+'</div>';
+}
+
+/* ---------- CHOOSE ---------- */
+function newChoose(){
+  var ws=pick(WORDS,10).map(function(w){
+    var chars=Array.from(w.a), wf=wordForms(chars), k=Math.floor(Math.random()*wf.length);
+    var Fs=forms(wf[k].L), uniq=[]; POSORDER.forEach(function(p){if(uniq.indexOf(Fs[p])<0)uniq.push(Fs[p])});
+    return {w:w,wf:wf,k:k,opts:shuffle(uniq)};
+  });
+  S.choose={mode:'quiz',i:0,qs:ws,res:[],score:0,answered:null};
+}
+function rChoose(){
+  if(!S.choose)newChoose();
+  var C=S.choose; if(C.mode==='done'){chooseDone();return}
+  var q=C.qs[C.i], ans=C.answered;
+  if(ans===null&&!C.said){C.said=1;say('point','Look at the letters on each side of the gap. They decide which shape fits.')}
+  var wordHTML=q.wf.map(function(f,k){
+    if(k===q.k)return ans===null?'<span class="blank" aria-label="missing letter">?</span>':'<span class="good-letter">'+f.s+'</span>';
+    return f.s;
+  }).join('');
+  var dots='<div class="dots" aria-hidden="true">'+C.qs.map(function(_,k){var r=C.res[k];return '<i class="'+(r===1?'y':r===0?'n':'')+(k===C.i?' now':'')+'"></i>'}).join('')+'</div>';
+  var correct=q.wf[q.k].s;
+  var opts=q.opts.map(function(s,k){
+    var cls='opt'; if(ans!==null){if(s===correct)cls+=' good';else if(s===ans)cls+=' miss'}
+    return '<button class="'+cls+'" data-act="copt" data-k="'+k+'"'+(ans!==null?' disabled':'')+' aria-label="shape option '+(k+1)+'">'+ar(s)+'</button>';
+  }).join('');
+  var next=ans!==null?'<div class="btn-row"><button class="btn" data-act="cnext">'+(C.i===C.qs.length-1?'See my result':'Next word ›')+'</button></div>':'';
+  $('#view').innerHTML='<div class="card stack"><div class="rowhead"><p class="kicker">Question '+(C.i+1)+' of '+C.qs.length+'</p>'+dots+'</div>'+
+   '<h2>Which shape fills the gap?</h2><div class="wordq">'+ar(wordHTML)+'<p class="small" style="margin-bottom:8px">'+esc(q.w.m)+' · '+esc(q.w.t)+'</p></div>'+
+   '<div class="opts">'+opts+'</div>'+next+'</div>';
+}
+function chooseDone(){
+  var C=S.choose, n=C.score, t=C.qs.length, st=n/t>=.9?3:n/t>=.7?2:1;
+  saveProg('choose',st);if(st===3)tones(SFX.win);
+  say(st===3?'cheer':'wink',st===3?'Wonderful. You can read the shapes inside real words.':'Nice effort. Build a few more words, then try again.');
+  $('#view').innerHTML='<div class="card stack center"><p class="kicker">Result</p><h2>'+n+' out of '+t+'</h2>'+stars(st)+
+   '<div class="btn-row" style="justify-content:center"><button class="btn alt" data-act="cagain">Try new words</button><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="#chart">Open the chart</a></div></div>';
+}
+
+
+/* ---------- CHART ---------- */
+function rChart(){
+  say('point','This is the whole chart. Tap a letter name to open it in step 1.');
+  var rows=LETTERS.map(function(l){
+    var F=forms(l);
+    return '<tr><td class="nm" data-act="open" data-c="'+l.c+'">'+esc(l.n)+'</td>'+POSORDER.map(function(p){return '<td>'+ar(F[p])+'</td>'}).join('')+'</tr>';
+  }).join('');
+  $('#view').innerHTML='<div class="card stack"><div><p class="kicker">Reference</p><h2>All the letter shapes</h2></div>'+
+   '<div class="btn-row">'+POSORDER.map(function(p){return '<span class="chip c-'+p+'">'+POS[p]+'</span>'}).join('')+'</div>'+
+   '<div class="tablewrap"><table><thead><tr><th scope="col" style="text-align:left">Letter</th>'+POSORDER.map(function(p){return '<th scope="col">'+POS[p]+'</th>'}).join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]'); if(!el)return;
+  var a=el.getAttribute('data-act');
+  if(a==='pick'){S.letter=el.getAttribute('data-c');S.pos='alone';rShapes();return}
+  if(a==='pos'){S.pos=el.getAttribute('data-p');rShapes();return}
+  if(a==='prev'||a==='next'){var i=LETTERS.indexOf(BY[S.letter])+(a==='next'?1:-1);S.letter=LETTERS[Math.max(0,Math.min(LETTERS.length-1,i))].c;S.pos='alone';rShapes();window.scrollTo(0,0);return}
+  if(a==='open'){S.letter=el.getAttribute('data-c');S.pos='alone';S.shapesSaid=null;go('shapes');return}
+  if(a==='jstart'){S.joins={mode:'quiz',i:0,qs:pick(REAL,10),res:[],score:0,answered:null};say('idea','Does it join to the next letter? Think about the six that stay apart.');joinsQ();return}
+  if(a==='jans'){
+    var J=S.joins,l=J.qs[J.i],v=+el.getAttribute('data-v'),ok=(v===1)===!!l.j;
+    J.answered=v;J.res[J.i]=ok?1:0;if(ok)J.score++;
+    tones(ok?SFX.good:SFX.bad);say(ok?(J.i%2?'wink':'clap'):'side',ok?(l.j?'Yes. '+l.n+' joins to the next letter.':'Yes. '+l.n+' is one of the six that stay apart.'):(l.j?'Not quite. '+l.n+' does join to the next letter.':'Not quite. '+l.n+' is one of the six that stay apart.'));
+    joinsQ();return}
+  if(a==='jnext'){var J2=S.joins;if(J2.i===J2.qs.length-1){J2.mode='done';joinsDone()}else{J2.i++;J2.answered=null;say('idea','Next letter. Does it join forward?');joinsQ()}return}
+  if(a==='piece'){
+    var B=S.build,id=+el.getAttribute('data-id'),p=B.tray.filter(function(x){return x.id===id})[0],need=B.wf[B.placed];
+    if(p.s===need.s){
+      B.used[id]=1;B.placed++;
+      if(B.placed===B.wf.length){saveProg('build',3);tones(SFX.win);if(ST.auto&&ST.voice)speak(WORDS[B.i].a);say('clap','You built the word. Press Listen, then say it out loud with me.')}
+      else{tones(SFX.good);say('wink','Good. Now the next letter, moving to the left.')}
+      rBuild();
+    }else{
+      var sl=document.querySelector('[data-slot="'+B.placed+'"]');if(sl){sl.classList.add('shake')}tones(SFX.bad);
+      say('side','Not that one. Think about which letter comes next in the word, and how it joins to the one before.');
+    }
+    return}
+  if(a==='hint'){var B2=S.build,n=B2.wf[B2.placed];say('idea','Next is '+n.L.n+'. In this word it sits in the '+POS[n.pos].toLowerCase()+' position.');return}
+  if(a==='breset'){newBuild(S.build.i);rBuild();return}
+  if(a==='bnext'){newBuild(S.build.i+1);rBuild();window.scrollTo(0,0);return}
+  if(a==='bprev'){newBuild(S.build.i-1);rBuild();window.scrollTo(0,0);return}
+  if(a==='listen'){speak(WORDS[S.build.i].a);return}
+  if(a==='copt'){
+    var C=S.choose,q=C.qs[C.i],s=q.opts[+el.getAttribute('data-k')],ok2=s===q.wf[q.k].s,f=q.wf[q.k];
+    C.answered=s;C.res[C.i]=ok2?1:0;if(ok2)C.score++;
+    tones(ok2?SFX.good:SFX.bad);say(ok2?'clap':'side',ok2?'Yes. Here '+f.L.n+' sits in the '+POS[f.pos].toLowerCase()+' position.':'Not quite. Here '+f.L.n+' sits in the '+POS[f.pos].toLowerCase()+' position, so it takes the green shape.');
+    rChoose();return}
+  if(a==='cnext'){var C2=S.choose;if(C2.i===C2.qs.length-1){C2.mode='done';chooseDone()}else{C2.i++;C2.answered=null;C2.said=0;rChoose()}return}
+  if(a==='cagain'){newChoose();rChoose();return}
+});
+document.addEventListener('animationend',function(e){if(e.target.classList&&e.target.classList.contains('shake'))e.target.classList.remove('shake')});
+
+YS.mount('shapes');
+show(location.hash.slice(1)||'start');
+})();
+
+</script>
+</body>
+</html>
